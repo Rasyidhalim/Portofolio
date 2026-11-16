@@ -1,12 +1,12 @@
 import React from 'react';
-import { 
-    ExternalLink, 
-    FileText, 
-    CheckCircle2, 
-    Sparkles, 
-    Layers, 
-    Cpu, 
-    BarChart3, 
+import {
+    ExternalLink,
+    FileText,
+    CheckCircle2,
+    Sparkles,
+    Layers,
+    Cpu,
+    BarChart3,
     Code2,
     Eye,
     FolderOpen,
@@ -29,78 +29,72 @@ function GithubIcon({ className = "w-4 h-4" }) {
 // Custom preview cards inside the folder for each project
 function FolderInsideCards({ project, darkMode }) {
     if (project.id === 1) {
-        // Biometric Face Recognition Kiosk
+        // Biometric Face Recognition Kiosk - Using Real Kiosk Screenshots
         return (
             <>
-                {/* Left Card: Terminal / Microservices */}
-                <div className="folder-card-item folder-card-left bg-slate-900 border border-slate-700/80 rounded-xl p-2.5 text-white shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-slate-800">
-                            <div className="flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f56]" />
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#ffbd2e]" />
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#27c93f]" />
-                            </div>
-                            <span className="text-[9px] font-mono text-slate-400">FastAPI</span>
-                        </div>
-                        <div className="text-[10px] font-mono text-red-400 font-semibold truncate">
-                            POST /verify/face
-                        </div>
-                        <div className="text-[9px] font-mono text-slate-400 mt-1">
-                            &gt; Latency: &lt;300ms
-                        </div>
-                    </div>
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[8px] font-mono text-rose-400">
-                        <span>● YOLOv8 Active</span>
-                        <span>RAM Cache</span>
-                    </div>
-                </div>
-
-                {/* Center Card: Face Recognition Camera Viewport */}
-                <div className="folder-card-item folder-card-center bg-slate-950 border border-red-500/40 rounded-xl p-2.5 text-white shadow-2xl flex flex-col justify-between">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-1">
+                {/* Left Card: Pusat Biometrik Pasien Screenshot */}
+                <div className="folder-card-item folder-card-left bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
+                    <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1">
-                            <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-                            <span className="text-[9px] font-bold text-slate-200">KIOSK VERIFY</span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f56]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#ffbd2e]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#27c93f]" />
                         </div>
-                        <span className="text-[8px] px-1.5 py-0.2 rounded bg-red-500/20 text-red-300 font-mono">RSU Pindad</span>
+                        <span className="text-[8px] font-mono text-red-400 font-semibold truncate">Pusat Biometrik</span>
                     </div>
-
-                    {/* Camera simulation viewport with face target */}
-                    <div className="my-1.5 py-2 px-3 rounded-lg bg-slate-900/90 border border-dashed border-rose-500/40 relative flex flex-col items-center justify-center">
-                        <div className="w-9 h-9 rounded-full border-2 border-rose-400/80 flex items-center justify-center relative">
-                            <ScanFace className="w-5 h-5 text-rose-400" />
-                            <div className="absolute inset-0 border border-rose-400/40 rounded-full animate-ping opacity-30" />
-                        </div>
-                        <span className="text-[9px] font-bold text-rose-400 mt-1 font-mono tracking-wider">
-                            MATCH: 98.4%
+                    <div className="relative flex-1 bg-slate-950 overflow-hidden">
+                        <img
+                            src="/images/rsu-pindad/daftar_wajah_biometrik.jpeg"
+                            alt="Daftar Wajah Dikenal AI RSU Pindad"
+                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+                        <span className="absolute bottom-1 left-1.5 text-[7.5px] font-mono text-white/90 bg-slate-900/80 px-1 rounded">
+                            AI Super DNA
                         </span>
-                        <span className="text-[8px] text-slate-400">Pasien Terverifikasi</span>
-                    </div>
-
-                    <div className="text-[8px] font-mono text-slate-400 text-center truncate">
-                        FaceNet 128-D Cosine Sim
                     </div>
                 </div>
 
-                {/* Right Card: Embedding vector visualization */}
-                <div className="folder-card-item folder-card-right bg-slate-900 border border-slate-700/80 rounded-xl p-2.5 text-white shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div className="flex items-center justify-between mb-1 pb-1 border-b border-slate-800">
-                            <span className="text-[9px] font-bold text-red-400">Embedding</span>
-                            <span className="text-[8px] text-slate-400 font-mono">200 Frames</span>
+                {/* Center Card: Kiosk Verifikasi Wajah Screenshot (Hero) */}
+                <div className="folder-card-item folder-card-center bg-slate-950 border border-red-500/40 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+                    <div className="px-2.5 py-1 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                        <div className="flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+                            <span className="text-[9px] font-extrabold text-white tracking-wide">RSU PINDAD</span>
                         </div>
-                        <div className="h-9 w-full bg-slate-950/80 rounded p-1 flex items-end gap-0.5 justify-around">
-                            <div className="w-1.5 bg-red-600 rounded-t h-[40%]" />
-                            <div className="w-1.5 bg-red-500 rounded-t h-[75%]" />
-                            <div className="w-1.5 bg-rose-400 rounded-t h-[95%]" />
-                            <div className="w-1.5 bg-red-500 rounded-t h-[60%]" />
-                            <div className="w-1.5 bg-rose-300 rounded-t h-[85%]" />
-                            <div className="w-1.5 bg-red-600 rounded-t h-[50%]" />
-                        </div>
+                        <span className="text-[8px] px-1.5 py-0.2 rounded bg-red-950/40 text-red-300 font-mono">
+                            Kiosk AI
+                        </span>
                     </div>
-                    <div className="text-[8px] font-mono text-slate-400 text-right">
-                        Threshold: 0.70
+                    <div className="relative flex-1 bg-slate-950 overflow-hidden">
+                        <img
+                            src="/images/rsu-pindad/kiosk_verifikasi.jpeg"
+                            alt="Kiosk Verifikasi Wajah RSU Pindad"
+                            className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+                        <span className="absolute bottom-1 left-2 text-[8px] font-bold text-white bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-700/80">
+                            Verifikasi Wajah Pasien
+                        </span>
+                    </div>
+                </div>
+
+                {/* Right Card: Pendaftaran Berhasil & Nomor Antrian Screenshot */}
+                <div className="folder-card-item folder-card-right bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
+                    <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+                        <span className="text-[8px] font-mono text-red-400 font-semibold truncate">No Antrian</span>
+                        <span className="text-[7.5px] px-1 rounded bg-[#27c93f]/25 text-[#27c93f] dark:text-[#2ee04c] border border-[#27c93f]/40 font-bold">Verified</span>
+                    </div>
+                    <div className="relative flex-1 bg-slate-950 overflow-hidden">
+                        <img
+                            src="/images/rsu-pindad/tiket_antrian.jpeg"
+                            alt="Nomor Antrian Pasien Terverifikasi"
+                            className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+                        <span className="absolute bottom-1 right-1.5 text-[7.5px] font-mono text-rose-400 bg-slate-900/80 px-1 rounded">
+                            Antrian K-002
+                        </span>
                     </div>
                 </div>
             </>
@@ -122,10 +116,10 @@ function FolderInsideCards({ project, darkMode }) {
                         <span className="text-[8px] font-mono text-rose-400 font-semibold truncate">Peminjaman Tools</span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
-                        <img 
-                            src="/images/pindad-warehouse/peminjaman_tools.jpeg" 
-                            alt="Peminjaman & Pengembalian Tools" 
-                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300" 
+                        <img
+                            src="/images/pindad-warehouse/peminjaman_tools.jpeg"
+                            alt="Peminjaman & Pengembalian Tools"
+                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 left-1.5 text-[7.5px] font-mono text-white/90 bg-slate-900/80 px-1 rounded">
@@ -146,10 +140,10 @@ function FolderInsideCards({ project, darkMode }) {
                         </span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
-                        <img 
-                            src="/images/pindad-warehouse/dashboard_utama.jpeg" 
-                            alt="Dashboard Utama Inventaris PT. Pindad" 
-                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300" 
+                        <img
+                            src="/images/pindad-warehouse/dashboard_utama.jpeg"
+                            alt="Dashboard Utama Inventaris PT. Pindad"
+                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 left-2 text-[8px] font-bold text-white bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-700/80">
@@ -165,10 +159,10 @@ function FolderInsideCards({ project, darkMode }) {
                         <span className="text-[7.5px] px-1 rounded bg-[#107c41]/25 text-[#107c41] dark:text-[#22a559] border border-[#107c41]/40 font-bold">Excel</span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
-                        <img 
-                            src="/images/pindad-warehouse/laporan_inventaris.jpeg" 
-                            alt="Laporan Inventaris Gudang PT. Pindad" 
-                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300" 
+                        <img
+                            src="/images/pindad-warehouse/laporan_inventaris.jpeg"
+                            alt="Laporan Inventaris Gudang PT. Pindad"
+                            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 right-1.5 text-[7.5px] font-mono text-rose-400 bg-slate-900/80 px-1 rounded">
@@ -194,10 +188,10 @@ function FolderInsideCards({ project, darkMode }) {
                     <span className="text-[8px] font-mono text-rose-400 font-bold truncate">100% Valid</span>
                 </div>
                 <div className="relative flex-1 bg-slate-950 overflow-hidden">
-                    <img 
-                        src="/images/bnsp-analytics/data_cleaning.jpeg" 
-                        alt="Data Profiling & Power Query 100% Valid" 
-                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" 
+                    <img
+                        src="/images/bnsp-analytics/data_cleaning.jpeg"
+                        alt="Data Profiling & Power Query 100% Valid"
+                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute bottom-1 left-1.5 text-[7.5px] font-mono text-rose-300 bg-slate-900/90 px-1 rounded border border-rose-800/40">
@@ -218,10 +212,10 @@ function FolderInsideCards({ project, darkMode }) {
                     </span>
                 </div>
                 <div className="relative flex-1 bg-slate-950 overflow-hidden">
-                    <img 
-                        src="/images/bnsp-analytics/dashboard_penjualan.jpeg" 
-                        alt="Dashboard Penjualan Elektronik BNSP" 
-                        className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300" 
+                    <img
+                        src="/images/bnsp-analytics/dashboard_penjualan.jpeg"
+                        alt="Dashboard Penjualan Elektronik BNSP"
+                        className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute bottom-1 left-2 text-[8px] font-bold text-white bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-700/80">
@@ -237,10 +231,10 @@ function FolderInsideCards({ project, darkMode }) {
                     <span className="text-[7.5px] px-1 rounded bg-rose-600 text-white font-bold">PDF</span>
                 </div>
                 <div className="relative flex-1 bg-slate-950 overflow-hidden">
-                    <img 
-                        src="/images/bnsp-analytics/tren_wilayah.jpeg" 
-                        alt="Tren Penjualan Berdasarkan Wilayah" 
-                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" 
+                    <img
+                        src="/images/bnsp-analytics/tren_wilayah.jpeg"
+                        alt="Tren Penjualan Berdasarkan Wilayah"
+                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute bottom-1 right-1.5 text-[7.5px] font-mono text-amber-300 bg-slate-900/80 px-1 rounded">
@@ -267,11 +261,10 @@ export default function FolderCard({ project, onClick, darkMode }) {
     return (
         <div
             onClick={() => onClick(project)}
-            className={`group relative rounded-[28px] border transition-all duration-300 flex flex-col justify-between cursor-pointer p-6 sm:p-8 select-none ${
-                darkMode
+            className={`group relative rounded-[28px] border transition-all duration-300 flex flex-col justify-between cursor-pointer p-6 sm:p-8 select-none ${darkMode
                     ? 'bg-[#121318]/90 border-zinc-800/90 hover:border-red-500/40 hover:bg-[#15161d] shadow-[0_4px_30px_rgba(0,0,0,0.4)] hover:shadow-red-500/10'
                     : 'bg-white/95 border-slate-200/90 hover:border-red-300/80 hover:bg-red-50/20 shadow-[0_4px_24px_rgba(220,38,38,0.04)] hover:shadow-[0_16px_36px_rgba(220,38,38,0.1)]'
-            }`}
+                }`}
         >
             {/* Quick action icons on top-right */}
             <div className="absolute top-4 right-5 flex items-center gap-2 z-30">
@@ -281,11 +274,10 @@ export default function FolderCard({ project, onClick, darkMode }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className={`p-2 rounded-xl transition-all ${
-                            darkMode
+                        className={`p-2 rounded-xl transition-all ${darkMode
                                 ? 'bg-zinc-800/80 hover:bg-zinc-700 text-slate-300 hover:text-white border border-zinc-700/60'
                                 : 'bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border border-slate-200'
-                        }`}
+                            }`}
                         title="Buka Repositori GitHub"
                     >
                         <GithubIcon className="w-3.5 h-3.5" />
@@ -297,11 +289,10 @@ export default function FolderCard({ project, onClick, darkMode }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className={`p-2 rounded-xl transition-all ${
-                            darkMode
+                        className={`p-2 rounded-xl transition-all ${darkMode
                                 ? 'bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30'
                                 : 'bg-red-50 hover:bg-red-100 text-red-700 border border-red-200'
-                        }`}
+                            }`}
                         title="Buka Dokumen PDF Resmi"
                     >
                         <FileText className="w-3.5 h-3.5" />
@@ -312,7 +303,7 @@ export default function FolderCard({ project, onClick, darkMode }) {
             {/* Folder Visual Presentation */}
             <div className="relative w-full h-[220px] sm:h-[240px] flex items-center justify-center my-3 perspective-[1000px] overflow-visible">
                 <div className="folder-stage relative w-[270px] sm:w-[290px] h-[180px] sm:h-[190px] flex items-end justify-center">
-                    
+
                     {/* Layer 1: Back Folder Plate with Top-Right Tab */}
                     <svg
                         viewBox="0 0 290 185"
@@ -350,11 +341,11 @@ export default function FolderCard({ project, onClick, darkMode }) {
                     </div>
 
                     {/* Layer 3: Front Folder Flap (Tilts forward on hover) */}
-                    <div 
+                    <div
                         className="folder-front-flap absolute bottom-0 w-[270px] sm:w-[290px] h-[126px] sm:h-[132px] rounded-b-[20px] rounded-t-[10px] z-20 transition-all duration-400 origin-bottom select-none pointer-events-none"
                         style={{
-                            background: darkMode 
-                                ? 'linear-gradient(180deg, #818791 0%, #686d77 100%)' 
+                            background: darkMode
+                                ? 'linear-gradient(180deg, #818791 0%, #686d77 100%)'
                                 : 'linear-gradient(180deg, #9198a3 0%, #787e8a 100%)',
                             borderTop: '1px solid rgba(255, 255, 255, 0.32)',
                             borderLeft: '1px solid rgba(255, 255, 255, 0.15)',
@@ -371,27 +362,24 @@ export default function FolderCard({ project, onClick, darkMode }) {
             {/* Folder Information & Action Text below */}
             <div className="mt-4 text-center flex flex-col items-center">
                 {/* Title */}
-                <h3 className={`text-xl sm:text-2xl font-bold tracking-tight mb-1.5 transition-colors group-hover:text-red-600 dark:group-hover:text-red-400 ${
-                    darkMode ? 'text-white' : 'text-slate-900'
-                }`}>
+                <h3 className={`text-xl sm:text-2xl font-bold tracking-tight mb-1.5 transition-colors group-hover:text-red-600 dark:group-hover:text-red-400 ${darkMode ? 'text-white' : 'text-slate-900'
+                    }`}>
                     {project.folderTitle || project.title}
                 </h3>
 
                 {/* Subtitle */}
-                <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mb-3.5 ${
-                    darkMode ? 'text-slate-400' : 'text-slate-600'
-                }`}>
+                <p className={`text-xs sm:text-sm leading-relaxed max-w-sm mb-3.5 ${darkMode ? 'text-slate-400' : 'text-slate-600'
+                    }`}>
                     {project.folderSubtitle || project.summary}
                 </p>
 
                 {/* Action CTA */}
                 <button
                     onClick={isPdfAction && project.docUrl ? handleDocumentClick : () => onClick(project)}
-                    className={`inline-flex items-center gap-1.5 text-xs font-medium transition-all duration-200 group-hover:translate-x-0.5 ${
-                        darkMode 
-                            ? 'text-slate-400 group-hover:text-red-300' 
+                    className={`inline-flex items-center gap-1.5 text-xs font-medium transition-all duration-200 group-hover:translate-x-0.5 ${darkMode
+                            ? 'text-slate-400 group-hover:text-red-300'
                             : 'text-slate-500 group-hover:text-red-600'
-                    }`}
+                        }`}
                 >
                     {isPdfAction ? (
                         <FileText className="w-3.5 h-3.5 text-red-500" />

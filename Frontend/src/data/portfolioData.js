@@ -67,10 +67,15 @@ export const projects = [
         tags: ["FastAPI", "Python", "YOLOv8", "DeepFace (FaceNet)", "Laravel REST API", "Vue.js", "MySQL-RAM"],
         summary: "Sistem Kiosk pengenalan wajah biometrik real-time untuk verifikasi pasien JPPK RSU Pindad tanpa kartu. Menggunakan video stream 200-frame untuk ekstraksi embedding akurasi tinggi serta pencocokan Cosine Similarity instan.",
         highlight: "Implementasi Nyata & Karya Skripsi di RSU Pindad Bandung",
-        image: "/images/rsu-pindad/grafik_embedding.png",
+        image: "/images/rsu-pindad/kiosk_verifikasi.jpeg",
         gallery: [
-            { url: "/images/rsu-pindad/grafik_embedding.png", caption: "Distribusi Vektor Embedding FaceNet 128-D & Cosine Similarity" },
-            { url: "/images/rsu-pindad/confusion_matrix.png", caption: "Confusion Matrix Hasil Evaluasi Akurasi Pengenalan Wajah" }
+            { url: "/images/rsu-pindad/kiosk_verifikasi.jpeg", caption: "Antarmuka Kiosk Mandiri: Verifikasi Wajah Real-Time Pasien & Pilihan Poliklinik" },
+            { url: "/images/rsu-pindad/tiket_antrian.jpeg", caption: "Verifikasi Sukses: Penerbitan Nomor Antrian Pasien Otomatis (Loket JPPK)" },
+            { url: "/images/rsu-pindad/daftar_wajah_biometrik.jpeg", caption: "Dashboard Admin Eksekutif: Pusat Biometrik & Pemantauan Profil Wajah AI" },
+            { url: "/images/rsu-pindad/pindai_biometrik.jpeg", caption: "Form Registrasi Biometrik: Pindai Wajah & Perekaman Data Pasien Baru" },
+            { url: "/images/rsu-pindad/login_sistem.jpeg", caption: "Autentikasi Petugas: Portal Masuk Sistem Informasi Medis RSU Pindad" },
+            { url: "/images/rsu-pindad/grafik_embedding.png", caption: "Evaluasi Model: Distribusi Vektor Embedding FaceNet 128-D & Cosine Similarity" },
+            { url: "/images/rsu-pindad/confusion_matrix.png", caption: "Confusion Matrix Hasil Evaluasi Akurasi Pengenalan Wajah Pasien" }
         ],
         features: [
             "Pencocokan biometrik berlatensi ultra-rendah (<300ms) dengan mekanisme cache RAM",
