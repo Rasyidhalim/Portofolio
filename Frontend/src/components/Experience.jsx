@@ -60,7 +60,7 @@ export default function Experience({ darkMode }) {
                         Pengalaman Magang &amp; Rekam Jejak Industri
                     </h2>
                     <p className={`text-base sm:text-lg ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                        Rekam jejak pelaksanaan program magang resmi di BUMN PT. Pindad (Persero) Bandung sebagai Fullstack Developer, didukung dokumentasi visual sistem dan surat keputusan kelulusan prakerin resmi.
+                        Rekam jejak pengalaman magang di PT. Pindad (Persero) Bandung dan PT. Teknologi Inti Makmur Bandung sebagai Fullstack Developer dan IT Support.
                     </p>
                 </div>
 
@@ -97,7 +97,7 @@ export default function Experience({ darkMode }) {
                                                 {index === 0 && (
                                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30">
                                                         <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                                        <span>Proyek Terkini</span>
+                                                        <span>Pengalaman Terkini</span>
                                                     </span>
                                                 )}
                                             </div>

@@ -4,9 +4,12 @@ import ProjectModal from './ProjectModal';
 import FolderCard from './FolderCard';
 import '../styles/projects.css';
 
-export default function Projects({ darkMode }) {
-    const [activeTab, setActiveTab] = useState('all');
+export default function Projects({ darkMode, activeTab: controlledTab, setActiveTab: setControlledTab }) {
+    const [internalTab, setInternalTab] = useState('all');
     const [selectedProject, setSelectedProject] = useState(null);
+
+    const activeTab = controlledTab ?? internalTab;
+    const setActiveTab = setControlledTab ?? setInternalTab;
 
     const filtered = activeTab === 'all'
         ? projects
@@ -15,18 +18,18 @@ export default function Projects({ darkMode }) {
     return (
         <section id="projects" className="py-24 relative">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header Galeri - Matching User Screenshot */}
+                {/* Header Galeri Proyek */}
                 <div className="max-w-3xl mb-10 text-left">
                     <p className="text-xs uppercase font-bold tracking-[0.25em] text-neutral-500 mb-2.5">
-                        SELECTED WORK
+                        KARYA PILIHAN
                     </p>
                     <h2 className={`text-4xl sm:text-5xl font-extrabold tracking-tight mb-3.5 ${darkMode ? 'text-white' : 'text-slate-900'
                         }`}>
-                        Featured Projects.
+                        Proyek Unggulan.
                     </h2>
                     <p className={`text-sm sm:text-base leading-relaxed max-w-xl ${darkMode ? 'text-neutral-400' : 'text-slate-600'
                         }`}>
-                        Explore my software development and data analytics work. Click a folder to see the project details.
+                        Jelajahi hasil karya pengembangan web fullstack dan analisis data saya. Klik folder untuk melihat rincian proyek.
                     </p>
                 </div>
 

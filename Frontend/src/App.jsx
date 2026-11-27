@@ -20,6 +20,13 @@ export default function App() {
     });
 
     const [isCvOpen, setIsCvOpen] = useState(false);
+    const [cvTab, setCvTab] = useState('dataAnalyst');
+    const [activeProjectTab, setActiveProjectTab] = useState('all');
+
+    const handleOpenCv = (tab = 'dataAnalyst') => {
+        setCvTab(tab);
+        setIsCvOpen(true);
+    };
 
     useEffect(() => {
         const root = document.documentElement;
@@ -36,7 +43,7 @@ export default function App() {
         <div className={`relative min-h-screen transition-colors duration-300 font-sans selection:bg-red-600 selection:text-white ${
             darkMode ? 'bg-[#0b0c10] text-slate-100' : 'bg-white text-slate-900'
         }`}>
-            {/* Ambient Background Meshes for Light Mode (Merah Putih & Putih Gold Gradasi) */}
+            {/* Latar Belakang Ambien Mode Terang */}
             {!darkMode && (
                 <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
                     <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[950px] h-[550px] bg-gradient-to-b from-red-100/35 via-amber-50/30 to-transparent rounded-full blur-3xl opacity-70" />
@@ -52,30 +59,34 @@ export default function App() {
                 </div>
             )}
 
-            {/* 3D Interactive Canvas Background */}
+            {/* Latar Belakang Kanvas 3D Interaktif */}
             <ThreeBackground darkMode={darkMode} />
 
-            {/* Header Navigation */}
+            {/* Navigasi Atas */}
             <Navbar
                 darkMode={darkMode}
                 setDarkMode={setDarkMode}
-                onOpenCv={() => setIsCvOpen(true)}
+                onOpenCv={() => handleOpenCv('dataAnalyst')}
             />
 
-            {/* Main Sections */}
+            {/* Bagian Utama */}
             <main>
                 <Hero
                     darkMode={darkMode}
-                    onOpenCv={() => setIsCvOpen(true)}
+                    onOpenCv={handleOpenCv}
                 />
                 <About
                     darkMode={darkMode}
+                    onOpenCv={handleOpenCv}
+                    onSelectProjectCategory={setActiveProjectTab}
                 />
                 <Skills
                     darkMode={darkMode}
                 />
                 <Projects
                     darkMode={darkMode}
+                    activeTab={activeProjectTab}
+                    setActiveTab={setActiveProjectTab}
                 />
                 <Experience
                     darkMode={darkMode}
@@ -85,21 +96,22 @@ export default function App() {
                 />
                 <Contact
                     darkMode={darkMode}
-                    onOpenCv={() => setIsCvOpen(true)}
+                    onOpenCv={handleOpenCv}
                 />
             </main>
 
-            {/* Footer */}
+            {/* Bagian Bawah */}
             <Footer darkMode={darkMode} />
 
-            {/* CV Modal Preview */}
+            {/* Modal Pratinjau & Unduh CV */}
             <CvModal
                 isOpen={isCvOpen}
                 onClose={() => setIsCvOpen(false)}
                 darkMode={darkMode}
+                initialTab={cvTab}
             />
 
-            {/* Floating Back to Top with Scroll Progress Ring */}
+            {/* Tombol Kembali ke Atas */}
             <ScrollToTop darkMode={darkMode} />
         </div>
     );

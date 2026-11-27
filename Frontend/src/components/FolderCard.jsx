@@ -29,10 +29,10 @@ function GithubIcon({ className = "w-4 h-4" }) {
 // Custom preview cards inside the folder for each project
 function FolderInsideCards({ project, darkMode }) {
     if (project.id === 1) {
-        // Biometric Face Recognition Kiosk - Using Real Kiosk Screenshots
+        // Proyek 1: Fullstack Web RSU Pindad - Menggunakan Tangkapan Layar Asli
         return (
             <>
-                {/* Left Card: Pusat Biometrik Pasien Screenshot */}
+                {/* Kartu Kiri: Dashboard Admin Data Pasien */}
                 <div className="folder-card-item folder-card-left bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
                     <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1">
@@ -40,22 +40,22 @@ function FolderInsideCards({ project, darkMode }) {
                             <span className="w-1.5 h-1.5 rounded-full bg-[#ffbd2e]" />
                             <span className="w-1.5 h-1.5 rounded-full bg-[#27c93f]" />
                         </div>
-                        <span className="text-[8px] font-mono text-red-400 font-semibold truncate">Pusat Biometrik</span>
+                        <span className="text-[8px] font-mono text-red-400 font-semibold truncate">Admin Data</span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
                         <img
                             src="/images/rsu-pindad/daftar_wajah_biometrik.jpeg"
-                            alt="Daftar Wajah Dikenal AI RSU Pindad"
+                            alt="Dashboard Manajemen Data Pasien RSU Pindad"
                             className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 left-1.5 text-[7.5px] font-mono text-white/90 bg-slate-900/80 px-1 rounded">
-                            AI Super DNA
+                            Profil Pasien
                         </span>
                     </div>
                 </div>
 
-                {/* Center Card: Kiosk Verifikasi Wajah Screenshot (Hero) */}
+                {/* Kartu Tengah: Tampilan Utama Verifikasi Wajah (Hero) */}
                 <div className="folder-card-item folder-card-center bg-slate-950 border border-red-500/40 rounded-xl overflow-hidden shadow-2xl flex flex-col">
                     <div className="px-2.5 py-1 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
@@ -63,13 +63,13 @@ function FolderInsideCards({ project, darkMode }) {
                             <span className="text-[9px] font-extrabold text-white tracking-wide">RSU PINDAD</span>
                         </div>
                         <span className="text-[8px] px-1.5 py-0.2 rounded bg-red-950/40 text-red-300 font-mono">
-                            Kiosk AI
+                            Fullstack Web
                         </span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
                         <img
                             src="/images/rsu-pindad/kiosk_verifikasi.jpeg"
-                            alt="Kiosk Verifikasi Wajah RSU Pindad"
+                            alt="Aplikasi Fullstack Verifikasi Wajah RSU Pindad"
                             className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
@@ -79,21 +79,21 @@ function FolderInsideCards({ project, darkMode }) {
                     </div>
                 </div>
 
-                {/* Right Card: Pendaftaran Berhasil & Nomor Antrian Screenshot */}
+                {/* Kartu Kanan: Pendaftaran Berhasil & Nomor Antrean */}
                 <div className="folder-card-item folder-card-right bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
                     <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
-                        <span className="text-[8px] font-mono text-red-400 font-semibold truncate">No Antrian</span>
-                        <span className="text-[7.5px] px-1 rounded bg-[#27c93f]/25 text-[#27c93f] dark:text-[#2ee04c] border border-[#27c93f]/40 font-bold">Verified</span>
+                        <span className="text-[8px] font-mono text-red-400 font-semibold truncate">No Antrean</span>
+                        <span className="text-[7.5px] px-1 rounded bg-[#27c93f]/25 text-[#27c93f] dark:text-[#2ee04c] border border-[#27c93f]/40 font-bold">Terverifikasi</span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
                         <img
                             src="/images/rsu-pindad/tiket_antrian.jpeg"
-                            alt="Nomor Antrian Pasien Terverifikasi"
+                            alt="Nomor Antrean Pasien Terverifikasi"
                             className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 right-1.5 text-[7.5px] font-mono text-rose-400 bg-slate-900/80 px-1 rounded">
-                            Antrian K-002
+                            Antrean K-002
                         </span>
                     </div>
                 </div>
@@ -102,10 +102,10 @@ function FolderInsideCards({ project, darkMode }) {
     }
 
     if (project.id === 2) {
-        // IT Warehouse & Asset Logistics (PT. Pindad) - Using Real Dashboard Screenshots
+        // Proyek 2: Fullstack Manajemen Gudang (PT. Pindad) - Menggunakan Tangkapan Layar Asli
         return (
             <>
-                {/* Left Card: Peminjaman Tools Screenshot */}
+                {/* Kartu Kiri: Tangkapan Layar Peminjaman Alat */}
                 <div className="folder-card-item folder-card-left bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
                     <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1">
@@ -113,22 +113,22 @@ function FolderInsideCards({ project, darkMode }) {
                             <span className="w-1.5 h-1.5 rounded-full bg-[#ffbd2e]" />
                             <span className="w-1.5 h-1.5 rounded-full bg-[#27c93f]" />
                         </div>
-                        <span className="text-[8px] font-mono text-rose-400 font-semibold truncate">Peminjaman Tools</span>
+                        <span className="text-[8px] font-mono text-rose-400 font-semibold truncate">Peminjaman Alat</span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
                         <img
                             src="/images/pindad-warehouse/peminjaman_tools.jpeg"
-                            alt="Peminjaman & Pengembalian Tools"
+                            alt="Peminjaman & Pengembalian Peralatan"
                             className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 left-1.5 text-[7.5px] font-mono text-white/90 bg-slate-900/80 px-1 rounded">
-                            Tools DB
+                            Basis Data
                         </span>
                     </div>
                 </div>
 
-                {/* Center Card: Dashboard Utama Screenshot (Hero) */}
+                {/* Kartu Tengah: Tangkapan Layar Dashboard Utama (Hero) */}
                 <div className="folder-card-item folder-card-center bg-slate-950 border border-red-500/40 rounded-xl overflow-hidden shadow-2xl flex flex-col">
                     <div className="px-2.5 py-1 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
@@ -136,7 +136,7 @@ function FolderInsideCards({ project, darkMode }) {
                             <span className="text-[9px] font-extrabold text-white tracking-wide">PT. PINDAD</span>
                         </div>
                         <span className="text-[8px] px-1.5 py-0.2 rounded bg-rose-950/40 text-rose-300 font-mono">
-                            TI Warehouse
+                            Fullstack Web
                         </span>
                     </div>
                     <div className="relative flex-1 bg-slate-950 overflow-hidden">
@@ -147,12 +147,12 @@ function FolderInsideCards({ project, darkMode }) {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 left-2 text-[8px] font-bold text-white bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-700/80">
-                            Dashboard Manufaktur &amp; Tools
+                            Dashboard Manajemen Gudang
                         </span>
                     </div>
                 </div>
 
-                {/* Right Card: Laporan Inventaris Gudang Screenshot */}
+                {/* Kartu Kanan: Tangkapan Layar Laporan Gudang */}
                 <div className="folder-card-item folder-card-right bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
                     <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
                         <span className="text-[8px] font-mono text-red-400 font-semibold truncate">Laporan Gudang</span>
@@ -166,7 +166,7 @@ function FolderInsideCards({ project, darkMode }) {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
                         <span className="absolute bottom-1 right-1.5 text-[7.5px] font-mono text-rose-400 bg-slate-900/80 px-1 rounded">
-                            Export Ready
+                            Siap Ekspor
                         </span>
                     </div>
                 </div>
@@ -174,10 +174,10 @@ function FolderInsideCards({ project, darkMode }) {
         );
     }
 
-    // Project 3: BNSP Data Analyst - Using Real BI Dashboard & Power Query Screenshots
+    // Proyek 3: Analis Data BNSP - Menggunakan Tangkapan Layar Dashboard & Power Query
     return (
         <>
-            {/* Left Card: Data Cleaning Power Query Profiling */}
+            {/* Kartu Kiri: Pembersihan Data Power Query */}
             <div className="folder-card-item folder-card-left bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
                 <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
                     <div className="flex items-center gap-1">
@@ -190,25 +190,25 @@ function FolderInsideCards({ project, darkMode }) {
                 <div className="relative flex-1 bg-slate-950 overflow-hidden">
                     <img
                         src="/images/bnsp-analytics/data_cleaning.jpeg"
-                        alt="Data Profiling & Power Query 100% Valid"
+                        alt="Validasi Kualitas Data Power Query 100% Valid"
                         className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                     <span className="absolute bottom-1 left-1.5 text-[7.5px] font-mono text-rose-300 bg-slate-900/90 px-1 rounded border border-rose-800/40">
-                        Power Query ETL
+                        Pembersihan Data
                     </span>
                 </div>
             </div>
 
-            {/* Center Card: Dashboard Penjualan Elektronik (Hero Chart) */}
+            {/* Kartu Tengah: Dashboard Penjualan Elektronik */}
             <div className="folder-card-item folder-card-center bg-slate-950 border border-amber-500/50 rounded-xl overflow-hidden shadow-2xl flex flex-col">
                 <div className="px-2.5 py-1 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-amber-400" />
-                        <span className="text-[9px] font-bold text-white tracking-wide">SALES DASHBOARD</span>
+                        <span className="text-[9px] font-bold text-white tracking-wide">DASHBOARD PENJUALAN</span>
                     </div>
                     <span className="text-[8px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono font-semibold">
-                        BNSP Certified
+                        BNSP
                     </span>
                 </div>
                 <div className="relative flex-1 bg-slate-950 overflow-hidden">
@@ -224,7 +224,7 @@ function FolderInsideCards({ project, darkMode }) {
                 </div>
             </div>
 
-            {/* Right Card: Tren Penjualan Wilayah Stacked Chart */}
+            {/* Kartu Kanan: Tren Penjualan Wilayah */}
             <div className="folder-card-item folder-card-right bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-xl flex flex-col">
                 <div className="px-2 py-1 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
                     <span className="text-[8px] font-mono text-amber-400 font-semibold truncate">Tren Wilayah</span>
@@ -386,7 +386,7 @@ export default function FolderCard({ project, onClick, darkMode }) {
                     ) : (
                         <FolderOpen className="w-3.5 h-3.5 text-red-500" />
                     )}
-                    <span>{project.actionText || "Click folder to explore"}</span>
+                    <span>{project.actionText || "Klik folder untuk melihat detail"}</span>
                 </button>
             </div>
         </div>

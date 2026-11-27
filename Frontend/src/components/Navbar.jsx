@@ -89,7 +89,7 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                                 {personalInfo.name}
                             </span>
                             <span className="text-[11px] font-medium tracking-wider uppercase text-red-600 dark:text-red-400 flex items-center gap-1">
-                                <Sparkles className="w-2.5 h-2.5 inline" /> Data &amp; AI Dev
+                                <Sparkles className="w-2.5 h-2.5 inline" /> Data &amp; Fullstack
                             </span>
                         </div>
                     </button>
@@ -140,7 +140,7 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                             {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                         </button>
 
-                        {/* Resume / CV — liquid glass */}
+                        {/* Pratinjau & Unduh CV */}
                         <button
                             onClick={onOpenCv}
                             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-95 ${
@@ -148,7 +148,7 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                             }`}
                             style={glassBtn}
                         >
-                            Resume / CV
+                            CV / Unduh
                         </button>
 
                         {/* CTA Hubungi — liquid glass gradient */}
@@ -221,7 +221,7 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                             }`}
                             style={glassBtn}
                         >
-                            Lihat Resume / CV
+                            Lihat &amp; Unduh CV
                         </button>
                         <button
                             onClick={() => handleNavClick('contact')}

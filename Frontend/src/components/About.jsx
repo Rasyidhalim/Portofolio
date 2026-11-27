@@ -18,9 +18,11 @@ import {
     ExternalLink, 
     CheckCircle2, 
     User,
-    ChevronRight
+    ChevronRight,
+    Download,
+    FileText
 } from 'lucide-react';
-import { personalInfo, aboutPersonas } from '../data/portfolioData';
+import { personalInfo, aboutPersonas, cvDocuments } from '../data/portfolioData';
 
 // Map icon strings to Lucide components
 const iconMap = {
@@ -41,9 +43,10 @@ const iconMap = {
     User
 };
 
-export default function About({ darkMode }) {
+export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
     const [activePersonaKey, setActivePersonaKey] = useState('dataAnalyst');
     const currentPersona = aboutPersonas[activePersonaKey];
+    const currentCv = cvDocuments[currentPersona.cvKey] || cvDocuments.dataAnalyst;
 
     const scrollToSection = (id) => {
         const element = document.getElementById(id);
@@ -122,7 +125,7 @@ export default function About({ darkMode }) {
                                             ? (darkMode ? 'text-amber-300' : 'text-amber-900') 
                                             : (darkMode ? 'text-slate-200' : 'text-slate-800')
                                     }`}>
-                                        Data Analyst
+                                        {aboutPersonas.dataAnalyst.tabLabel}
                                     </span>
                                     {isDataAnalyst && (
                                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30">
@@ -132,12 +135,12 @@ export default function About({ darkMode }) {
                                     )}
                                 </div>
                                 <p className={`text-xs truncate ${isDataAnalyst ? (darkMode ? 'text-amber-200/80' : 'text-amber-700') : (darkMode ? 'text-slate-400' : 'text-slate-500')}`}>
-                                    BI &bull; SQL &bull; Python &bull; BNSP
+                                    Power BI &bull; SQL &bull; Python &bull; BNSP
                                 </p>
                             </div>
                         </button>
 
-                        {/* Tab 2: Software Development */}
+                        {/* Tab 2: Pengembangan Web Fullstack */}
                         <button
                             type="button"
                             onClick={() => setActivePersonaKey('softwareDev')}
@@ -167,7 +170,7 @@ export default function About({ darkMode }) {
                                             ? (darkMode ? 'text-red-300' : 'text-red-800') 
                                             : (darkMode ? 'text-slate-200' : 'text-slate-800')
                                     }`}>
-                                        Software Development
+                                        {aboutPersonas.softwareDev.tabLabel}
                                     </span>
                                     {!isDataAnalyst && (
                                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30">
@@ -177,7 +180,7 @@ export default function About({ darkMode }) {
                                     )}
                                 </div>
                                 <p className={`text-xs truncate ${!isDataAnalyst ? (darkMode ? 'text-red-200/80' : 'text-red-700') : (darkMode ? 'text-slate-400' : 'text-slate-500')}`}>
-                                    FastAPI &bull; Laravel &bull; React &bull; AI Kiosk
+                                    Laravel &bull; Vue.js &bull; React &bull; FastAPI
                                 </p>
                             </div>
                         </button>
@@ -252,10 +255,15 @@ export default function About({ darkMode }) {
                                 })}
                             </div>
 
-                            {/* Quick Action Link for the Selected Persona */}
+                            {/* Tautan Aksi & Unduh CV Spesialisasi */}
                             <div className="mt-8 pt-6 border-t border-zinc-800/40 flex flex-wrap items-center gap-3">
                                 <button
-                                    onClick={() => scrollToSection(currentPersona.actionLink)}
+                                    onClick={() => {
+                                        if (onSelectProjectCategory && currentPersona.actionCategory) {
+                                            onSelectProjectCategory(currentPersona.actionCategory);
+                                        }
+                                        scrollToSection(currentPersona.actionLink);
+                                    }}
                                     className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white transition-all shadow-md active:scale-95 ${
                                         isDataAnalyst
                                             ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-amber-500 shadow-amber-500/25'
@@ -265,6 +273,33 @@ export default function About({ darkMode }) {
                                     <span>{currentPersona.actionText}</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </button>
+
+                                <a
+                                    href={currentCv.pdfUrl}
+                                    download={currentCv.downloadName}
+                                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+                                        darkMode
+                                            ? 'border-zinc-700 bg-zinc-800/60 text-slate-200 hover:border-amber-500/50'
+                                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-red-300 hover:text-red-700'
+                                    }`}
+                                >
+                                    <Download className="w-4 h-4 text-red-500" />
+                                    <span>Unduh {currentCv.label}</span>
+                                </a>
+
+                                {onOpenCv && (
+                                    <button
+                                        onClick={() => onOpenCv(currentCv.id)}
+                                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+                                            darkMode
+                                                ? 'border-zinc-700 bg-zinc-800/60 text-slate-200 hover:border-red-500/40'
+                                                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-red-300 hover:text-red-700'
+                                        }`}
+                                    >
+                                        <FileText className="w-4 h-4 text-amber-500" />
+                                        <span>Lihat CV</span>
+                                    </button>
+                                )}
 
                                 {isDataAnalyst ? (
                                     <button
@@ -276,7 +311,7 @@ export default function About({ darkMode }) {
                                         }`}
                                     >
                                         <Award className="w-4 h-4 text-amber-500" />
-                                        <span>Lihat Lisensi BNSP</span>
+                                        <span>Lihat Sertifikat BNSP</span>
                                     </button>
                                 ) : (
                                     <a
@@ -290,7 +325,7 @@ export default function About({ darkMode }) {
                                         }`}
                                     >
                                         <Code2 className="w-4 h-4 text-red-500" />
-                                        <span>GitHub Repository</span>
+                                        <span>Repositori GitHub</span>
                                         <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                                     </a>
                                 )}
@@ -304,7 +339,7 @@ export default function About({ darkMode }) {
                             <span className={`text-xs font-semibold uppercase tracking-wider ${
                                 darkMode ? 'text-slate-400' : 'text-slate-500'
                             }`}>
-                                Stack Inti:
+                                Teknologi Inti:
                             </span>
                             {currentPersona.tags.map((tag, tIdx) => (
                                 <span

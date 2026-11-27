@@ -115,7 +115,7 @@ export default function Skills({ darkMode }) {
                     <div className="flex items-center gap-3 mb-5">
                         <span className={`h-px flex-1 ${darkMode ? 'bg-zinc-800' : 'bg-slate-200'}`} />
                         <span className="px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase border border-red-500/30 text-red-600 dark:text-red-400 bg-red-500/10">
-                            Web Developer
+                            Pengembangan Web
                         </span>
                         <span className={`h-px flex-1 ${darkMode ? 'bg-zinc-800' : 'bg-slate-200'}`} />
                     </div>
@@ -127,7 +127,7 @@ export default function Skills({ darkMode }) {
                     <div className="flex items-center gap-3 mb-5">
                         <span className={`h-px flex-1 ${darkMode ? 'bg-zinc-800' : 'bg-slate-200'}`} />
                         <span className="px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase border border-amber-500/30 text-amber-500 dark:text-amber-400 bg-amber-500/10">
-                            Data Analysis
+                            Analisis Data
                         </span>
                         <span className={`h-px flex-1 ${darkMode ? 'bg-zinc-800' : 'bg-slate-200'}`} />
                     </div>

@@ -68,8 +68,8 @@ const certificates = [
         id: 4,
         title: "Surat Keterangan Prakerin / Magang Divisi TI",
         issuer: "PT. PINDAD (Persero) Bandung",
-        issuerShort: "PT. Pindad (BUMN)",
-        year: "Sep 2025 – Okt 2025",
+        issuerShort: "PT. Pindad",
+        year: "Sep 2025 – Des 2025",
         status: "SELESAI DENGAN BAIK",
         statusType: "amber",
         credentialId: "Sket/108/P/BD/X/2025",
@@ -80,8 +80,8 @@ const certificates = [
         gradient: "from-amber-500/20 via-red-500/10 to-rose-500/20",
         badgeBg: "bg-amber-500/10 border-amber-500/30 text-amber-400",
         borderColor: "hover:border-amber-500/40",
-        skills: ["IT Warehouse Dashboard", "Inventory Tracking", "Database Management", "Fullstack Web"],
-        summary: "Surat keterangan resmi pelaksanaan Praktek Kerja Industri (PRAKERIN) di BUMN PT. Pindad Bandung pada Divisi Teknologi Informasi, mengembangkan sistem dashboard inventaris gudang IT internal.",
+        skills: ["Aplikasi Web Fullstack", "Pelacakan Inventaris", "Manajemen Basis Data", "Laravel & MySQL"],
+        summary: "Surat keterangan resmi pelaksanaan magang di PT. Pindad (Persero) Bandung pada Divisi Teknologi Informasi, mengembangkan aplikasi web dashboard manajemen gudang internal.",
     },
     {
         id: 5,
@@ -309,7 +309,7 @@ export default function Certificates({ darkMode }) {
                         Sertifikasi Kompetensi &amp; Pengakuan Resmi
                     </h2>
                     <p className={`text-base sm:text-lg ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                        Dokumentasi sertifikasi resmi terverifikasi dari BNSP Republik Indonesia, Google for Education, BUMN PT. Pindad, dan UNIKOM Bandung.
+                        Dokumentasi sertifikasi resmi terverifikasi dari BNSP Republik Indonesia, Google for Education, PT. Pindad, dan UNIKOM Bandung.
                     </p>
                 </div>
 

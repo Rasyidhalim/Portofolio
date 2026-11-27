@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { personalInfo } from '../data/portfolioData';
-import { Mail, Copy, Check, Download } from 'lucide-react';
+import { personalInfo, cvDocuments } from '../data/portfolioData';
+import { Mail, Copy, Check, Download, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon, TwitterIcon } from './SocialIcons';
 
 export default function Contact({ darkMode, onOpenCv }) {
@@ -191,7 +191,7 @@ export default function Contact({ darkMode, onOpenCv }) {
                                 </div>
                             </div>
                             <span className="self-start px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0A66C2]/15 text-[#0A66C2] border border-[#0A66C2]/30 group-hover:bg-[#0A66C2] group-hover:text-white transition-all shadow-sm">
-                                Connect →
+                                Terhubung →
                             </span>
                         </a>
                     </div>
@@ -230,18 +230,40 @@ export default function Contact({ darkMode, onOpenCv }) {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-4 bg-gradient-to-br from-red-950/40 via-rose-950/30 to-amber-950/25 border border-amber-500/30 rounded-2xl p-5 shadow-lg shadow-black/20">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-gradient-to-br from-red-950/40 via-rose-950/30 to-amber-950/25 border border-amber-500/30 rounded-2xl p-5 shadow-lg shadow-black/20">
                             <div>
-                                <h4 className="text-sm font-bold text-white mb-0.5">Butuh Resume?</h4>
-                                <p className="text-xs text-amber-200/80">Unduh CV dalam format PDF resmi.</p>
+                                <h4 className="text-sm font-bold text-white mb-0.5">Unduh Curriculum Vitae (CV)</h4>
+                                <p className="text-xs text-amber-200/80">Pilih format CV sesuai kualifikasi yang Anda butuhkan.</p>
                             </div>
-                            <button
-                                onClick={onOpenCv}
-                                className="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white flex items-center gap-1.5 shrink-0 shadow-md shadow-red-600/30 transition-all active:scale-95"
-                            >
-                                <Download className="w-3.5 h-3.5" />
-                                <span>Unduh CV</span>
-                            </button>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <a
+                                    href={cvDocuments.dataAnalyst.pdfUrl}
+                                    download={cvDocuments.dataAnalyst.downloadName}
+                                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 transition-all shadow-md active:scale-95"
+                                    title="Unduh CV Analis Data (PDF)"
+                                >
+                                    <Download className="w-3.5 h-3.5" />
+                                    <span>CV Analis Data</span>
+                                </a>
+                                <a
+                                    href={cvDocuments.webDev.pdfUrl}
+                                    download={cvDocuments.webDev.downloadName}
+                                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white flex items-center gap-1.5 transition-all shadow-md active:scale-95"
+                                    title="Unduh CV Pengembangan Web (PDF)"
+                                >
+                                    <Download className="w-3.5 h-3.5" />
+                                    <span>CV Web Dev</span>
+                                </a>
+                                {onOpenCv && (
+                                    <button
+                                        onClick={() => onOpenCv('dataAnalyst')}
+                                        className="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all"
+                                        title="Pratinjau CV Digital"
+                                    >
+                                        <FileText className="w-3.5 h-3.5" />
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>

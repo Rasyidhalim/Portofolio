@@ -1,19 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { Download, ArrowRight, Award, GraduationCap, Mail } from 'lucide-react';
+import { Download, ArrowRight, Award, GraduationCap, Mail, FileText } from 'lucide-react';
 import { LinkedinIcon } from './SocialIcons';
-import { personalInfo, stats } from '../data/portfolioData';
+import { personalInfo, stats, cvDocuments } from '../data/portfolioData';
 import { use3dTilt } from '../utils/use3dTilt';
+import { useLanyard } from '../utils/useLanyard';
 
 const roles = [
-    "Data Analyst & BI Specialist",
-    "AI & Computer Vision Developer",
-    "Fullstack Web Engineer",
-    "BNSP Certified Data Analyst"
+    "Analis Data & Visualisasi Bisnis",
+    "Fullstack Web Developer",
+    "Pengembang Web Laravel & Vue.js",
+    "Analis Data Tersertifikasi BNSP"
 ];
 
 export default function Hero({ darkMode, onOpenCv }) {
     // 3D Tilt Hook terpisah di src/utils/use3dTilt.js
     const { ref: photoRef, style: tiltStyle, glareStyle, handleMouseMove, handleMouseLeave } = use3dTilt(14);
+
+    // Lanyard 3D draggable
+    const { ropeState, isDragging, onPointerDown, ropePath, ROPE_HEIGHT } = useLanyard();
 
     // Typewriter effect state
     const [roleIndex, setRoleIndex] = useState(0);
@@ -54,18 +58,6 @@ export default function Hero({ darkMode, onOpenCv }) {
 
     return (
         <section id="hero" className="hero-section">
-            {/* Latar Belakang Teks Nama Bergerak (Kinetic Marquee di hero.css) */}
-            <div className="hero-marquee-bg">
-                <div className="hero-marquee-track hero-marquee-track-1">
-                    <span className="mx-4">{personalInfo.name} &bull; DATA ANALYST &bull; AI DEVELOPER &bull;</span>
-                    <span className="mx-4">{personalInfo.name} &bull; DATA ANALYST &bull; AI DEVELOPER &bull;</span>
-                </div>
-                <div className="hero-marquee-track hero-marquee-track-2">
-                    <span className="mx-4">UNIKOM BANDUNG &bull; FULLSTACK &bull; BNSP CERTIFIED &bull;</span>
-                    <span className="mx-4">UNIKOM BANDUNG &bull; FULLSTACK &bull; BNSP CERTIFIED &bull;</span>
-                </div>
-            </div>
-
             {/* Efek Cahaya Radial Ambient */}
             <div className={`absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-slow ${
                 darkMode ? 'bg-gradient-to-tr from-red-800/20 via-rose-700/15 to-red-950/20' : 'bg-gradient-to-tr from-red-200/25 via-rose-100/20 to-red-100/15'
@@ -104,22 +96,122 @@ export default function Hero({ darkMode, onOpenCv }) {
                             </div>
                             <div className="text-left">
                                 <div className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400">BNSP</div>
-                                <div className="text-xs font-extrabold">Certified Data Analyst</div>
+                                <div className="text-xs font-extrabold">Analis Data Tersertifikasi</div>
                             </div>
                         </div>
 
-                        {/* Kartu Foto 3D */}
+                        {/* ── LANYARD 3D ─────────────────────────────────────────── */}
+                        {/* Area lanyard: SVG tali + klip di atas, bisa ditarik */}
                         <div
-                            ref={photoRef}
-                            onMouseMove={handleMouseMove}
-                            onMouseLeave={handleMouseLeave}
-                            style={{ perspective: '1000px' }}
-                            className="relative group cursor-pointer"
+                            className="hero-lanyard-container"
+                            style={{ height: `${ROPE_HEIGHT + 24}px` }}
                         >
+                            {/* Paku/anchor di dinding atas */}
+                            <div className="hero-lanyard-anchor">
+                                <div className="hero-lanyard-nail" />
+                            </div>
+
+                            {/* SVG Tali */}
+                            <svg
+                                className="hero-lanyard-svg"
+                                viewBox={`-120 0 240 ${ROPE_HEIGHT + 10}`}
+                                style={{ overflow: 'visible' }}
+                            >
+                                <defs>
+                                    <filter id="rope-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feDropShadow dx="1" dy="2" stdDeviation="2" floodColor="rgba(0,0,0,0.35)" />
+                                    </filter>
+                                    {/* Gradient warna tali: warna merah-putih-emas */}
+                                    <linearGradient id="rope-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%"   stopColor="#c8a97e" />
+                                        <stop offset="40%"  stopColor="#e8c990" />
+                                        <stop offset="100%" stopColor="#b8860b" />
+                                    </linearGradient>
+                                    {/* Gradient merah untuk aksen stripe */}
+                                    <linearGradient id="rope-stripe" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%"   stopColor="#ef4444" stopOpacity="0.5" />
+                                        <stop offset="50%"  stopColor="#ffffff" stopOpacity="0.3" />
+                                        <stop offset="100%" stopColor="#ef4444" stopOpacity="0.5" />
+                                    </linearGradient>
+                                </defs>
+
+                                {/* Shadow tali (sedikit offset) */}
+                                <path
+                                    d={ropePath}
+                                    stroke="rgba(0,0,0,0.25)"
+                                    strokeWidth="5"
+                                    fill="none"
+                                    strokeLinecap="round"
+                                    transform="translate(1.5, 2)"
+                                />
+                                {/* Tali utama — warna emas */}
+                                <path
+                                    d={ropePath}
+                                    stroke="url(#rope-grad)"
+                                    strokeWidth="4"
+                                    fill="none"
+                                    strokeLinecap="round"
+                                    filter="url(#rope-shadow)"
+                                />
+                                {/* Stripe aksen merah-putih di atas tali */}
+                                <path
+                                    d={ropePath}
+                                    stroke="url(#rope-stripe)"
+                                    strokeWidth="1.8"
+                                    fill="none"
+                                    strokeLinecap="round"
+                                    strokeDasharray="6 8"
+                                />
+                            </svg>
+
+                            {/* Klip metal di ujung bawah tali (draggable) */}
+                            <div
+                                className={`hero-lanyard-clip ${isDragging ? 'dragging' : ''}`}
+                                style={{
+                                    transform: `translate(calc(-50% + ${ropeState.x * 0.6}px), ${ropeState.y * 0.3}px)`,
+                                }}
+                                onPointerDown={onPointerDown}
+                                title="Tarik tali!"
+                            >
+                                <div className="hero-lanyard-clip-inner" />
+                            </div>
+                        </div>
+
+                        {/* Area Foto 3D + Marquee Tepat di Tengah Belakang Foto */}
+                        <div className="relative flex items-center justify-center w-full">
+                            {/* Latar Belakang Teks Nama Bergerak (Kinetic Marquee) */}
+                            <div className="hero-marquee-bg">
+                                <div className="hero-marquee-track hero-marquee-track-1">
+                                    <span className="mx-4">{personalInfo.name} &bull; ANALIS DATA &bull; FULLSTACK WEB DEVELOPER &bull;</span>
+                                    <span className="mx-4">{personalInfo.name} &bull; ANALIS DATA &bull; FULLSTACK WEB DEVELOPER &bull;</span>
+                                </div>
+                                <div className="hero-marquee-track hero-marquee-track-2">
+                                    <span className="mx-4">UNIKOM BANDUNG &bull; FULLSTACK &bull; SERTIFIKASI BNSP &bull;</span>
+                                    <span className="mx-4">UNIKOM BANDUNG &bull; FULLSTACK &bull; SERTIFIKASI BNSP &bull;</span>
+                                </div>
+                            </div>
+
+                            {/* Kartu Foto 3D — bergerak mengikuti tarikan lanyard */}
+                            <div
+                                ref={photoRef}
+                                onMouseMove={handleMouseMove}
+                                onMouseLeave={handleMouseLeave}
+                                style={{
+                                    perspective: '1000px',
+                                    transform: `translate(${ropeState.x * 0.45}px, ${ropeState.y * 0.35}px)`,
+                                    transition: isDragging ? 'none' : 'transform 0.05s ease-out',
+                                }}
+                                className="relative z-10 group cursor-pointer"
+                            >
                             <div className="hero-outer-glow"></div>
 
                             <div
-                                style={tiltStyle}
+                                style={{
+                                    ...tiltStyle,
+                                    // Inclino la carta nella direzione della trazione
+                                    '--extra-rotate-x': `${-ropeState.y * 0.15}deg`,
+                                    '--extra-rotate-y': `${ropeState.x * 0.18}deg`,
+                                }}
                                 className={`hero-photo-card ${darkMode ? 'bg-zinc-900/85' : 'bg-white/95'}`}
                             >
                                 <div className="hero-photo-img-box">
@@ -137,11 +229,12 @@ export default function Hero({ darkMode, onOpenCv }) {
                                         </div>
                                         <div className="text-[11px] text-red-300 font-mono flex items-center gap-1.5 mt-0.5">
                                             <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                                            <span>Informatics Engineer &bull; UNIKOM</span>
+                                            <span>Teknik Informatika &bull; UNIKOM</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
                         </div>
                     </div>
 
@@ -173,35 +266,45 @@ export default function Hero({ darkMode, onOpenCv }) {
                             {personalInfo.bioShort}
                         </p>
 
-                        {/* Tombol Aksi */}
-                        <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
+                        {/* Tombol Aksi & Unduh CV */}
+                        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8">
                             <a
-                                href={personalInfo.cvPdfUrl}
-                                download="CV_Rasyid_Halim_Firdaus.pdf"
-                                className="px-6 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-600/25 transition-all flex items-center gap-2 active:scale-95"
+                                href={cvDocuments.dataAnalyst.pdfUrl}
+                                download={cvDocuments.dataAnalyst.downloadName}
+                                className="px-5 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 shadow-lg shadow-amber-500/25 transition-all flex items-center gap-2 active:scale-95 text-sm"
                             >
                                 <Download className="w-4 h-4" />
-                                <span>Unduh CV (PDF)</span>
+                                <span>Unduh CV Analis Data (PDF)</span>
+                            </a>
+
+                            <a
+                                href={cvDocuments.webDev.pdfUrl}
+                                download={cvDocuments.webDev.downloadName}
+                                className="px-5 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-600/25 transition-all flex items-center gap-2 active:scale-95 text-sm"
+                            >
+                                <Download className="w-4 h-4" />
+                                <span>Unduh CV Web Dev (PDF)</span>
                             </a>
 
                             <button
-                                onClick={onOpenCv}
-                                className={`px-5 py-3.5 rounded-xl font-bold border transition-all active:scale-95 ${
+                                onClick={() => onOpenCv('dataAnalyst')}
+                                className={`px-5 py-3.5 rounded-xl font-bold border transition-all active:scale-95 flex items-center gap-2 text-sm ${
                                     darkMode ? 'border-zinc-700 bg-zinc-900/60 text-slate-200 hover:border-red-500/40' : 'border-slate-200 bg-white/90 text-slate-800 hover:border-red-300 hover:text-red-600 shadow-sm'
                                 }`}
                             >
-                                Pratinjau CV Digital
+                                <FileText className="w-4 h-4" />
+                                <span>Pratinjau CV</span>
                             </button>
 
                             <button
                                 onClick={() => scrollToSection('projects')}
-                                className={`px-5 py-3.5 rounded-xl font-bold border transition-all active:scale-95 flex items-center gap-2 ${
+                                className={`px-5 py-3.5 rounded-xl font-bold border transition-all active:scale-95 flex items-center gap-2 text-sm ${
                                     darkMode
                                         ? 'text-red-400 border-red-500/30 hover:bg-red-500/10'
                                         : 'text-red-600 border-red-300/80 bg-red-50/70 hover:bg-red-100 shadow-sm'
                                 }`}
                             >
-                                <span>Lihat Foto Proyek</span>
+                                <span>Lihat Proyek</span>
                                 <ArrowRight className="w-4 h-4" />
                             </button>
                         </div>
