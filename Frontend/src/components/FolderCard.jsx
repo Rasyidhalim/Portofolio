@@ -59,7 +59,7 @@ function FolderInsideCards({ project, darkMode }) {
                 <div className="folder-card-item folder-card-center bg-slate-950 border border-red-500/40 rounded-xl overflow-hidden shadow-2xl flex flex-col">
                     <div className="px-2.5 py-1 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-rose-400" />
                             <span className="text-[9px] font-extrabold text-white tracking-wide">RSU PINDAD</span>
                         </div>
                         <span className="text-[8px] px-1.5 py-0.2 rounded bg-red-950/40 text-red-300 font-mono">
@@ -132,7 +132,7 @@ function FolderInsideCards({ project, darkMode }) {
                 <div className="folder-card-item folder-card-center bg-slate-950 border border-red-500/40 rounded-xl overflow-hidden shadow-2xl flex flex-col">
                     <div className="px-2.5 py-1 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-rose-400" />
                             <span className="text-[9px] font-extrabold text-white tracking-wide">PT. PINDAD</span>
                         </div>
                         <span className="text-[8px] px-1.5 py-0.2 rounded bg-rose-950/40 text-rose-300 font-mono">

@@ -60,14 +60,6 @@ export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
 
     return (
         <section id="about" className="py-20 sm:py-24 relative overflow-hidden">
-            {/* Ambient Background Glow tailored to active persona */}
-            <div 
-                className={`absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full blur-3xl pointer-events-none -z-10 transition-all duration-700 opacity-25 ${
-                    isDataAnalyst 
-                        ? (darkMode ? 'bg-amber-500/15' : 'bg-amber-200/30')
-                        : (darkMode ? 'bg-red-500/15' : 'bg-red-300/25')
-                }`} 
-            />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
@@ -129,7 +121,7 @@ export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
                                     </span>
                                     {isDataAnalyst && (
                                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                                             Aktif
                                         </span>
                                     )}
@@ -147,8 +139,8 @@ export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
                             className={`group relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-300 ${
                                 !isDataAnalyst
                                     ? darkMode
-                                        ? 'bg-gradient-to-r from-red-600/30 via-rose-600/20 to-zinc-900 border border-red-500/50 shadow-lg shadow-red-500/10'
-                                        : 'bg-gradient-to-r from-red-50 to-rose-50/80 border border-red-300 shadow-md shadow-red-500/10'
+                                        ? 'bg-gradient-to-b from-zinc-800/90 to-zinc-900 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_rgba(0,0,0,0.4)]'
+                                        : 'bg-gradient-to-b from-white to-red-50/70 border border-red-200 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_20px_rgba(15,23,42,0.06)]'
                                     : darkMode
                                     ? 'hover:bg-zinc-800/60 border border-transparent text-slate-400 hover:text-white'
                                     : 'hover:bg-slate-50 border border-transparent text-slate-600 hover:text-slate-900'
@@ -156,7 +148,7 @@ export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
                         >
                             <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
                                 !isDataAnalyst
-                                    ? 'bg-gradient-to-tr from-red-600 to-rose-500 text-white shadow-md shadow-red-500/30'
+                                    ? 'bg-gradient-to-b from-red-500 to-red-700 text-white border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_rgba(0,0,0,0.25)]'
                                     : darkMode
                                     ? 'bg-zinc-800 text-slate-400'
                                     : 'bg-slate-100 text-slate-600'
@@ -174,7 +166,7 @@ export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
                                     </span>
                                     {!isDataAnalyst && (
                                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
+                                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
                                             Aktif
                                         </span>
                                     )}

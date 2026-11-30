@@ -58,19 +58,22 @@ export default function Hero({ darkMode, onOpenCv }) {
 
     return (
         <section id="hero" className="hero-section">
-            {/* Efek Cahaya Radial Ambient */}
-            <div className={`absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-slow ${
-                darkMode ? 'bg-gradient-to-tr from-red-800/20 via-rose-700/15 to-red-950/20' : 'bg-gradient-to-tr from-red-200/25 via-rose-100/20 to-red-100/15'
+            {/* Efek Glossy Studio Subtle (tanpa neon blur) */}
+            <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] pointer-events-none -z-10 ${
+                darkMode
+                    ? 'bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_70%)]'
+                    : 'bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.85),transparent_70%)]'
             }`} />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="flex flex-col items-center text-center">
                     {/* Badge Status Ketersediaan */}
                     <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-8 backdrop-blur-md transition-all ${
-                        darkMode ? 'bg-red-500/10 border border-red-500/25 text-red-300' : 'bg-white/90 border border-red-200 text-red-700 shadow-sm'
+                        darkMode
+                            ? 'bg-zinc-900/80 border border-white/15 text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_16px_rgba(0,0,0,0.3)]'
+                            : 'bg-white/95 border border-slate-200/90 text-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_6px_16px_rgba(15,23,42,0.06)]'
                     }`}>
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
                         </span>
                         <span>{personalInfo.status}</span>
@@ -247,17 +250,17 @@ export default function Hero({ darkMode, onOpenCv }) {
                         </h1>
 
                         {/* Dynamic Typewriter Role */}
-                        <div className={`inline-flex items-center gap-1.5 px-4 sm:px-6 py-2 rounded-2xl border font-mono font-bold text-base sm:text-2xl mb-6 shadow-sm backdrop-blur-md transition-all ${
+                        <div className={`inline-flex items-center gap-1.5 px-4 sm:px-6 py-2 rounded-2xl border font-mono font-bold text-base sm:text-2xl mb-6 backdrop-blur-md transition-all ${
                             darkMode
-                                ? 'bg-red-500/10 border-red-500/25'
-                                : 'bg-white/90 border-red-200/90 shadow-[0_4px_24px_rgba(220,38,38,0.08)]'
+                                ? 'bg-zinc-900/80 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_8px_20px_rgba(0,0,0,0.35)]'
+                                : 'bg-white/95 border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_24px_rgba(15,23,42,0.06)]'
                         }`}>
                             <span className={darkMode ? 'text-red-400 select-none' : 'text-red-600 select-none'}>&lt;</span>
-                            <span className={darkMode ? 'text-rose-100' : 'text-red-700 font-extrabold'}>
+                            <span className={darkMode ? 'text-slate-100' : 'text-red-700 font-extrabold'}>
                                 {displayText || '\u00A0'}
                             </span>
-                            <span className={`inline-block w-2 sm:w-2.5 h-4 sm:h-5 ml-0.5 rounded-sm animate-pulse ${
-                                darkMode ? 'bg-red-400 shadow-[0_0_8px_rgba(239,68,68,0.6)]' : 'bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.4)]'
+                            <span className={`inline-block w-2 sm:w-2.5 h-4 sm:h-5 ml-0.5 rounded-sm ${
+                                darkMode ? 'bg-red-400' : 'bg-red-600'
                             }`} />
                             <span className={darkMode ? 'text-red-400 select-none' : 'text-red-600 select-none'}>/&gt;</span>
                         </div>
@@ -266,12 +269,12 @@ export default function Hero({ darkMode, onOpenCv }) {
                             {personalInfo.bioShort}
                         </p>
 
-                        {/* Tombol Aksi & Unduh CV */}
+                        {/* Tombol Aksi & Unduh CV (Glossy) */}
                         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8">
                             <a
                                 href={cvDocuments.dataAnalyst.pdfUrl}
                                 download={cvDocuments.dataAnalyst.downloadName}
-                                className="px-5 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 shadow-lg shadow-amber-500/25 transition-all flex items-center gap-2 active:scale-95 text-sm"
+                                className="px-5 py-3.5 rounded-xl font-bold text-white bg-gradient-to-b from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-600 border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_-6px_rgba(0,0,0,0.35)] transition-all flex items-center gap-2 active:scale-95 text-sm"
                             >
                                 <Download className="w-4 h-4" />
                                 <span>Unduh CV Analis Data (PDF)</span>
@@ -280,7 +283,7 @@ export default function Hero({ darkMode, onOpenCv }) {
                             <a
                                 href={cvDocuments.webDev.pdfUrl}
                                 download={cvDocuments.webDev.downloadName}
-                                className="px-5 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-600/25 transition-all flex items-center gap-2 active:scale-95 text-sm"
+                                className="px-5 py-3.5 rounded-xl font-bold text-white bg-gradient-to-b from-red-500 to-red-700 hover:from-red-500 hover:to-red-600 border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_-6px_rgba(0,0,0,0.35)] transition-all flex items-center gap-2 active:scale-95 text-sm"
                             >
                                 <Download className="w-4 h-4" />
                                 <span>Unduh CV Web Dev (PDF)</span>

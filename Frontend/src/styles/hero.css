@@ -215,16 +215,34 @@
     border-radius: 1.5rem;
     overflow: hidden;
     padding: 0.625rem;
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    background: linear-gradient(145deg, rgba(39, 39, 46, 0.92), rgba(20, 20, 25, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.22);
     cursor: pointer;
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
+.hero-photo-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+    border-radius: inherit;
+}
+
 :root:not(.dark) .hero-photo-card {
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 25px 50px -12px rgba(220, 38, 38, 0.15), 0 0 0 1px rgba(220, 38, 38, 0.1);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 24px 48px -12px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(148, 163, 184, 0.18);
 }
 
 @media (min-width: 640px) {
@@ -255,23 +273,23 @@
     transform: scale(1.06);
 }
 
-/* Floating Badges */
+/* Floating Badges — Glossy Glass */
 .hero-floating-badge {
     position: absolute;
     z-index: 20;
     padding: 0.625rem 0.875rem;
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     backdrop-filter: blur(16px);
     display: none;
     align-items: center;
     gap: 0.625rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 :root:not(.dark) .hero-floating-badge {
-    box-shadow: 0 14px 30px -5px rgba(220, 38, 38, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 @media (min-width: 640px) {
@@ -294,26 +312,28 @@
     bottom: 4rem;
 }
 
-/* Glowing Halo (Merah Putih & Putih Gold Gradasi) */
+/* Soft Glossy Studio Shadow (tanpa neon blur) */
 .hero-outer-glow {
     position: absolute;
-    inset: -0.5rem;
-    background: linear-gradient(135deg, #ef4444, #f59e0b, #dc2626);
-    border-radius: 2rem;
-    filter: blur(24px);
-    opacity: 0.35;
-    transition: opacity 0.5s ease;
+    inset: 0.75rem 0.25rem -0.5rem;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 1.75rem;
+    filter: blur(18px);
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
 }
 
 :root:not(.dark) .hero-outer-glow {
-    opacity: 0.2;
-    filter: blur(32px);
+    background: rgba(15, 23, 42, 0.14);
+    opacity: 0.6;
+    filter: blur(20px);
 }
 
 .hero-photo-wrapper:hover .hero-outer-glow {
-    opacity: 0.55;
+    opacity: 0.6;
 }
 
 :root:not(.dark) .hero-photo-wrapper:hover .hero-outer-glow {
-    opacity: 0.35;
+    opacity: 0.75;
 }

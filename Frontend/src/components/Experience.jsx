@@ -70,10 +70,7 @@ export default function Experience({ darkMode }) {
                             return (
                                 <div key={item.id || index} className="relative group">
                                     {/* Timeline Dot */}
-                                    <div className="absolute -left-[31px] sm:-left-[39px] top-2 w-6 h-6 rounded-full bg-white dark:bg-zinc-900 border-2 border-red-500 flex items-center justify-center shadow-md shadow-red-500/30 group-hover:scale-125 transition-transform duration-300">
-                                        {index === 0 && (
-                                            <span className="absolute -inset-1 rounded-full bg-red-400/50 animate-ping pointer-events-none" />
-                                        )}
+                                    <div className="absolute -left-[31px] sm:-left-[39px] top-2 w-6 h-6 rounded-full bg-white dark:bg-zinc-900 border-2 border-red-500 flex items-center justify-center shadow-md shadow-black/20 group-hover:scale-125 transition-transform duration-300">
                                         <div className={`w-2 h-2 rounded-full ${index === 0 ? 'bg-red-500' : 'bg-red-400'}`}></div>
                                     </div>
 
@@ -81,8 +78,8 @@ export default function Experience({ darkMode }) {
                                     <div
                                         className={`p-6 sm:p-8 rounded-3xl border transition-all duration-300 ${
                                             darkMode
-                                                ? 'bg-zinc-900/40 border-zinc-800/80 hover:border-red-500/40 hover:bg-zinc-900/70 shadow-[0_4px_24px_rgba(0,0,0,0.3)]'
-                                                : 'bg-white/90 backdrop-blur-md border-slate-200/90 shadow-[0_4px_20px_rgba(220,38,38,0.04)] hover:shadow-[0_12px_32px_rgba(220,38,38,0.1)] hover:border-red-300'
+                                                ? 'bg-zinc-900/55 border-white/12 hover:border-white/25 hover:bg-zinc-900/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_28px_rgba(0,0,0,0.35)]'
+                                                : 'bg-white/95 backdrop-blur-md border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_24px_rgba(15,23,42,0.06)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_14px_32px_rgba(15,23,42,0.1)] hover:border-slate-300'
                                         }`}
                                     >
                                         {/* Period & Category Header */}
@@ -96,7 +93,7 @@ export default function Experience({ darkMode }) {
                                                 </span>
                                                 {index === 0 && (
                                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                                                         <span>Pengalaman Terkini</span>
                                                     </span>
                                                 )}

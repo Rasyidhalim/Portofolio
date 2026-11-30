@@ -342,8 +342,8 @@ export default function Certificates({ darkMode }) {
                                 onClick={() => setLightboxIndex(originalIndex)}
                                 className={`group relative rounded-3xl border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between ${
                                     darkMode
-                                        ? `bg-zinc-900/50 border-zinc-800/80 ${cert.borderColor} shadow-lg shadow-black/20 hover:shadow-red-500/10`
-                                        : `bg-white/90 backdrop-blur-md border-slate-200/90 ${cert.borderColor} shadow-[0_4px_24px_rgba(220,38,38,0.04)] hover:shadow-[0_16px_36px_rgba(220,38,38,0.12)]`
+                                        ? `bg-zinc-900/65 border-white/12 ${cert.borderColor} shadow-lg shadow-black/30 hover:shadow-black/50`
+                                        : `bg-white/95 backdrop-blur-md border-slate-200/90 ${cert.borderColor} shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.12)]`
                                 }`}
                                 style={{
                                     boxShadow: darkMode

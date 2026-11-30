@@ -119,7 +119,7 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                                 )}
                                 {link.label}
                                 {activeSection === link.id && (
-                                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-gradient-to-r from-red-600 to-rose-500 shadow-[0_0_8px_rgba(220,38,38,0.5)]" />
+                                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-gradient-to-r from-red-600 to-rose-500" />
                                 )}
                             </button>
                         ))}
@@ -234,10 +234,10 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                 </div>
             )}
 
-            {/* ── Glowing Scroll Progress Bar ── */}
+            {/* ── Glossy Scroll Progress Bar ── */}
             <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-transparent overflow-hidden">
                 <div
-                    className="h-full bg-gradient-to-r from-red-600 via-rose-500 to-amber-400 transition-[width] duration-150 ease-out shadow-[0_0_8px_rgba(220,38,38,0.5)]"
+                    className="h-full bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 transition-[width] duration-150 ease-out"
                     style={{ width: `${scrollProgress}%` }}
                 />
             </div>
