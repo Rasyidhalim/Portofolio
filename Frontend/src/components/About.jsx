@@ -1,52 +1,21 @@
 import React, { useState } from 'react';
-import { 
-    BarChart3, 
-    Database, 
-    LineChart, 
-    FileSpreadsheet, 
-    Layers, 
-    BrainCircuit, 
-    Cpu, 
-    Server, 
-    Code2, 
-    Award, 
-    ShieldCheck, 
-    GraduationCap, 
-    Briefcase, 
-    Sparkles, 
-    ArrowRight, 
-    ExternalLink, 
-    CheckCircle2, 
+import {
     User,
-    ChevronRight,
     Download,
-    FileText
+    ArrowUpRight,
+    FileText,
+    Award,
+    GraduationCap,
+    Briefcase,
 } from 'lucide-react';
 import { personalInfo, aboutPersonas, cvDocuments } from '../data/portfolioData';
 
-// Map icon strings to Lucide components
-const iconMap = {
-    BarChart3,
-    Database,
-    LineChart,
-    FileSpreadsheet,
-    Layers,
-    BrainCircuit,
-    Cpu,
-    Server,
-    Code2,
-    Award,
-    ShieldCheck,
-    GraduationCap,
-    Briefcase,
-    Sparkles,
-    User
-};
-
-export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
+export default function About({ darkMode, onSelectProjectCategory, onOpenCv }) {
     const [activePersonaKey, setActivePersonaKey] = useState('dataAnalyst');
-    const currentPersona = aboutPersonas[activePersonaKey];
-    const currentCv = cvDocuments[currentPersona.cvKey] || cvDocuments.dataAnalyst;
+
+    const currentPersona = aboutPersonas[activePersonaKey] || aboutPersonas.dataAnalyst;
+    const currentCv = cvDocuments[activePersonaKey] || cvDocuments.dataAnalyst;
+    const isDataAnalyst = activePersonaKey === 'dataAnalyst';
 
     const scrollToSection = (id) => {
         const element = document.getElementById(id);
@@ -56,339 +25,242 @@ export default function About({ darkMode, onOpenCv, onSelectProjectCategory }) {
         }
     };
 
-    const isDataAnalyst = activePersonaKey === 'dataAnalyst';
-
     return (
-        <section id="about" className="py-20 sm:py-24 relative overflow-hidden">
+        <section id="about" className="py-20 sm:py-28 relative overflow-hidden">
+            {/* Subtle Editorial Contour Lines Background (tanpa neon) */}
+            <svg
+                className={`absolute inset-0 w-full h-full pointer-events-none -z-10 ${
+                    darkMode ? 'opacity-[0.04]' : 'opacity-[0.06]'
+                }`}
+                viewBox="0 0 1200 700"
+                fill="none"
+                preserveAspectRatio="xMidYMid slice"
+            >
+                <path
+                    d="M-100 180 C 180 60, 320 340, 580 200 C 820 70, 960 320, 1300 140"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                />
+                <path
+                    d="M-80 440 C 200 320, 380 580, 660 410 C 900 270, 1080 510, 1320 360"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                />
+                <ellipse cx="140" cy="480" rx="160" ry="110" stroke="currentColor" strokeWidth="1" />
+                <ellipse cx="1040" cy="180" rx="190" ry="130" stroke="currentColor" strokeWidth="1" />
+            </svg>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section Header */}
-                <div className="text-center max-w-3xl mx-auto mb-10">
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-3 ${
-                        darkMode ? 'bg-red-500/10 border border-red-500/20 text-red-400' : 'bg-red-50 border border-red-200 text-red-700 shadow-sm'
-                    }`}>
-                        <User className="w-3.5 h-3.5" />
-                        <span>TENTANG SAYA &bull; PROFIL DUA ARAH</span>
-                    </div>
-                    <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 ${
-                        darkMode ? 'text-white' : 'bg-gradient-to-r from-slate-900 via-red-950 to-slate-800 bg-clip-text text-transparent'
-                    }`}>
-                        Dua Fokus Spesialisasi Profesional
-                    </h2>
-                    <p className={`text-base sm:text-lg ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                        Pilih spesialisasi di bawah untuk melihat fokus kompetensi, keahlian teknis, dan portofolio terkait:
-                    </p>
-                </div>
-
-                {/* ── INTERACTIVE PERSONA SWITCHER (DUA BIJI BISA DI GANTI-GANTI) ── */}
-                <div className="max-w-3xl mx-auto mb-12">
-                    <div className={`p-2 rounded-3xl border backdrop-blur-xl transition-all duration-300 grid grid-cols-1 sm:grid-cols-2 gap-2.5 ${
-                        darkMode 
-                            ? 'bg-zinc-900/80 border-zinc-800 shadow-xl shadow-black/40' 
-                            : 'bg-white/90 border-slate-200 shadow-lg shadow-red-500/5'
-                    }`}>
-                        {/* Tab 1: Data Analyst */}
-                        <button
-                            type="button"
-                            onClick={() => setActivePersonaKey('dataAnalyst')}
-                            className={`group relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-300 ${
-                                isDataAnalyst
-                                    ? darkMode
-                                        ? 'bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-zinc-900 border border-amber-500/40 shadow-lg shadow-amber-500/10'
-                                        : 'bg-gradient-to-r from-amber-50 to-yellow-50/80 border border-amber-300 shadow-md shadow-amber-500/10'
-                                    : darkMode
-                                    ? 'hover:bg-zinc-800/60 border border-transparent text-slate-400 hover:text-white'
-                                    : 'hover:bg-slate-50 border border-transparent text-slate-600 hover:text-slate-900'
-                            }`}
-                        >
-                            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
-                                isDataAnalyst
-                                    ? 'bg-gradient-to-tr from-amber-500 to-yellow-500 text-white shadow-md shadow-amber-500/30'
-                                    : darkMode
-                                    ? 'bg-zinc-800 text-slate-400'
-                                    : 'bg-slate-100 text-slate-600'
-                            }`}>
-                                <BarChart3 className="w-6 h-6" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                                <div className="flex items-center justify-between gap-1 mb-0.5">
-                                    <span className={`text-base font-bold ${
-                                        isDataAnalyst 
-                                            ? (darkMode ? 'text-amber-300' : 'text-amber-900') 
-                                            : (darkMode ? 'text-slate-200' : 'text-slate-800')
-                                    }`}>
-                                        {aboutPersonas.dataAnalyst.tabLabel}
-                                    </span>
-                                    {isDataAnalyst && (
-                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                                            Aktif
-                                        </span>
-                                    )}
-                                </div>
-                                <p className={`text-xs truncate ${isDataAnalyst ? (darkMode ? 'text-amber-200/80' : 'text-amber-700') : (darkMode ? 'text-slate-400' : 'text-slate-500')}`}>
-                                    Power BI &bull; SQL &bull; Python &bull; BNSP
-                                </p>
-                            </div>
-                        </button>
-
-                        {/* Tab 2: Pengembangan Web Fullstack */}
-                        <button
-                            type="button"
-                            onClick={() => setActivePersonaKey('softwareDev')}
-                            className={`group relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-300 ${
-                                !isDataAnalyst
-                                    ? darkMode
-                                        ? 'bg-gradient-to-b from-zinc-800/90 to-zinc-900 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_rgba(0,0,0,0.4)]'
-                                        : 'bg-gradient-to-b from-white to-red-50/70 border border-red-200 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_20px_rgba(15,23,42,0.06)]'
-                                    : darkMode
-                                    ? 'hover:bg-zinc-800/60 border border-transparent text-slate-400 hover:text-white'
-                                    : 'hover:bg-slate-50 border border-transparent text-slate-600 hover:text-slate-900'
-                            }`}
-                        >
-                            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
-                                !isDataAnalyst
-                                    ? 'bg-gradient-to-b from-red-500 to-red-700 text-white border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_rgba(0,0,0,0.25)]'
-                                    : darkMode
-                                    ? 'bg-zinc-800 text-slate-400'
-                                    : 'bg-slate-100 text-slate-600'
-                            }`}>
-                                <Code2 className="w-6 h-6" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                                <div className="flex items-center justify-between gap-1 mb-0.5">
-                                    <span className={`text-base font-bold ${
-                                        !isDataAnalyst 
-                                            ? (darkMode ? 'text-red-300' : 'text-red-800') 
-                                            : (darkMode ? 'text-slate-200' : 'text-slate-800')
-                                    }`}>
-                                        {aboutPersonas.softwareDev.tabLabel}
-                                    </span>
-                                    {!isDataAnalyst && (
-                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                                            Aktif
-                                        </span>
-                                    )}
-                                </div>
-                                <p className={`text-xs truncate ${!isDataAnalyst ? (darkMode ? 'text-red-200/80' : 'text-red-700') : (darkMode ? 'text-slate-400' : 'text-slate-500')}`}>
-                                    Laravel &bull; Vue.js &bull; React &bull; FastAPI
-                                </p>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-
-                {/* ── DYNAMIC PERSONA CONTENT GRID ── */}
-                <div key={activePersonaKey} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in slide-in-from-bottom-3 duration-300">
-                    {/* Left Column: Bio Narrative & Specific Highlights */}
+                {/* Editorial Split Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    {/* ── KIRI: Tipografi Editorial + 1 Paragraf + CTA ── */}
                     <div className="lg:col-span-6 space-y-6">
-                        <div className={`p-8 rounded-3xl border transition-all ${
+                        {/* Switcher Persona Compact (Glossy Pill) */}
+                        <div className={`inline-flex p-1 rounded-2xl border backdrop-blur-md ${
                             darkMode
-                                ? 'bg-zinc-900/60 border-zinc-800 shadow-xl shadow-black/25'
-                                : 'bg-white/90 backdrop-blur-md border-slate-200/90 shadow-[0_8px_30px_rgba(220,38,38,0.06)]'
+                                ? 'bg-zinc-900/80 border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                                : 'bg-white/95 border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_16px_rgba(15,23,42,0.05)]'
                         }`}>
-                            {/* Role Badge */}
-                            <div className="flex items-center justify-between gap-2 mb-4">
-                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                            <button
+                                type="button"
+                                onClick={() => setActivePersonaKey('dataAnalyst')}
+                                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                                     isDataAnalyst
-                                        ? 'bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30'
-                                        : 'bg-red-500/15 text-red-400 border border-red-500/30'
-                                }`}>
-                                    <Sparkles className="w-3.5 h-3.5" />
-                                    <span>{currentPersona.roleTitle}</span>
-                                </span>
+                                        ? 'bg-gradient-to-b from-amber-500 to-amber-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.2)]'
+                                        : darkMode ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                                }`}
+                            >
+                                Analis Data
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setActivePersonaKey('softwareDev')}
+                                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                    !isDataAnalyst
+                                        ? 'bg-gradient-to-b from-red-500 to-red-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.2)]'
+                                        : darkMode ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                                }`}
+                            >
+                                Fullstack Web
+                            </button>
+                        </div>
 
-                                <span className={`text-xs font-mono font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
-                                    {personalInfo.name}
-                                </span>
-                            </div>
+                        {/* Eyebrow */}
+                        <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] ${
+                            darkMode ? 'text-slate-400' : 'text-slate-500'
+                        }`}>
+                            <User className="w-3.5 h-3.5 text-red-500" />
+                            <span>TENTANG SAYA &bull; {currentPersona.roleTitle}</span>
+                        </div>
 
-                            {/* Headline */}
-                            <h3 className={`text-xl sm:text-2xl font-bold leading-snug mb-4 ${
+                        {/* Stacked Editorial Headline (Sans + Serif Contrast) */}
+                        <div key={activePersonaKey} className="animate-in fade-in duration-300">
+                            <h2 className={`text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.95] ${
                                 darkMode ? 'text-white' : 'text-slate-900'
                             }`}>
-                                {currentPersona.headline}
-                            </h3>
+                                {isDataAnalyst ? (
+                                    <>
+                                        ANALIS DATA
+                                        <span className="block font-normal normal-case tracking-normal text-4xl sm:text-5xl lg:text-[3.5rem] mt-1 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-600 bg-clip-text text-transparent" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                                            Tersertifikasi BNSP
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        FULLSTACK WEB
+                                        <span className="block font-normal normal-case tracking-normal text-4xl sm:text-5xl lg:text-[3.5rem] mt-1 bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 bg-clip-text text-transparent" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                                            Developer
+                                        </span>
+                                    </>
+                                )}
+                            </h2>
 
-                            {/* Narrative Paragraphs */}
-                            <p className={`text-sm sm:text-base leading-relaxed mb-4 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+                            {/* 1 Paragraf Saja */}
+                            <p className={`mt-6 text-sm sm:text-base leading-relaxed max-w-xl ${
+                                darkMode ? 'text-slate-300' : 'text-slate-600'
+                            }`}>
                                 {currentPersona.bioLong}
                             </p>
-                            <p className={`text-sm sm:text-base leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
-                                {currentPersona.bioSecondary}
-                            </p>
-
-                            {/* Highlights Grid */}
-                            <div className={`mt-8 pt-6 border-t grid grid-cols-1 sm:grid-cols-2 gap-4 ${
-                                darkMode ? 'border-zinc-800/80' : 'border-slate-100'
-                            }`}>
-                                {currentPersona.highlights.map((item, idx) => {
-                                    const IconComponent = iconMap[item.icon] || Award;
-                                    return (
-                                        <div key={idx} className="flex items-start gap-3">
-                                            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                                                isDataAnalyst
-                                                    ? darkMode ? 'bg-amber-500/15 text-amber-400' : 'bg-amber-100/80 text-amber-900'
-                                                    : darkMode ? 'bg-red-500/15 text-red-400' : 'bg-red-50 text-red-600'
-                                            }`}>
-                                                <IconComponent className="w-4 h-4" />
-                                            </div>
-                                            <div className="min-w-0">
-                                                <div className={`text-xs font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
-                                                    {item.label}
-                                                </div>
-                                                <div className={`text-sm font-semibold leading-tight mt-0.5 ${darkMode ? 'text-slate-200' : 'text-slate-800'}`}>
-                                                    {item.value}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-
-                            {/* Tautan Aksi & Unduh CV Spesialisasi */}
-                            <div className="mt-8 pt-6 border-t border-zinc-800/40 flex flex-wrap items-center gap-3">
-                                <button
-                                    onClick={() => {
-                                        if (onSelectProjectCategory && currentPersona.actionCategory) {
-                                            onSelectProjectCategory(currentPersona.actionCategory);
-                                        }
-                                        scrollToSection(currentPersona.actionLink);
-                                    }}
-                                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white transition-all shadow-md active:scale-95 ${
-                                        isDataAnalyst
-                                            ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-amber-500 shadow-amber-500/25'
-                                            : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-red-600/25'
-                                    }`}
-                                >
-                                    <span>{currentPersona.actionText}</span>
-                                    <ArrowRight className="w-4 h-4" />
-                                </button>
-
-                                <a
-                                    href={currentCv.pdfUrl}
-                                    download={currentCv.downloadName}
-                                    className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
-                                        darkMode
-                                            ? 'border-zinc-700 bg-zinc-800/60 text-slate-200 hover:border-amber-500/50'
-                                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-red-300 hover:text-red-700'
-                                    }`}
-                                >
-                                    <Download className="w-4 h-4 text-red-500" />
-                                    <span>Unduh {currentCv.label}</span>
-                                </a>
-
-                                {onOpenCv && (
-                                    <button
-                                        onClick={() => onOpenCv(currentCv.id)}
-                                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
-                                            darkMode
-                                                ? 'border-zinc-700 bg-zinc-800/60 text-slate-200 hover:border-red-500/40'
-                                                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-red-300 hover:text-red-700'
-                                        }`}
-                                    >
-                                        <FileText className="w-4 h-4 text-amber-500" />
-                                        <span>Lihat CV</span>
-                                    </button>
-                                )}
-
-                                {isDataAnalyst ? (
-                                    <button
-                                        onClick={() => scrollToSection('certificates')}
-                                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
-                                            darkMode 
-                                                ? 'border-zinc-700 bg-zinc-800/60 text-slate-200 hover:border-amber-500/50' 
-                                                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-400'
-                                        }`}
-                                    >
-                                        <Award className="w-4 h-4 text-amber-500" />
-                                        <span>Lihat Sertifikat BNSP</span>
-                                    </button>
-                                ) : (
-                                    <a
-                                        href={personalInfo.socialLinks.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
-                                            darkMode 
-                                                ? 'border-zinc-700 bg-zinc-800/60 text-slate-200 hover:border-red-500/40' 
-                                                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-red-300 hover:text-red-700'
-                                        }`}
-                                    >
-                                        <Code2 className="w-4 h-4 text-red-500" />
-                                        <span>Repositori GitHub</span>
-                                        <ExternalLink className="w-3.5 h-3.5 opacity-70" />
-                                    </a>
-                                )}
-                            </div>
                         </div>
 
-                        {/* Technology Pill Tags */}
-                        <div className={`p-4 rounded-2xl border flex flex-wrap items-center gap-2 ${
-                            darkMode ? 'bg-zinc-900/40 border-zinc-800' : 'bg-white/80 border-slate-200'
-                        }`}>
-                            <span className={`text-xs font-semibold uppercase tracking-wider ${
-                                darkMode ? 'text-slate-400' : 'text-slate-500'
-                            }`}>
-                                Teknologi Inti:
-                            </span>
-                            {currentPersona.tags.map((tag, tIdx) => (
-                                <span
-                                    key={tIdx}
-                                    className={`text-xs px-2.5 py-1 rounded-lg font-mono font-medium border ${
-                                        isDataAnalyst
-                                            ? darkMode 
-                                                ? 'bg-amber-500/10 text-amber-300 border-amber-500/20' 
-                                                : 'bg-amber-50 text-amber-800 border-amber-200'
-                                            : darkMode 
-                                                ? 'bg-red-500/10 text-red-300 border-red-500/20' 
-                                                : 'bg-red-50 text-red-700 border-red-200'
+                        {/* Tombol Aksi Glossy */}
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                            <button
+                                onClick={() => {
+                                    if (onSelectProjectCategory && currentPersona.actionCategory) {
+                                        onSelectProjectCategory(currentPersona.actionCategory);
+                                    }
+                                    scrollToSection(currentPersona.actionLink);
+                                }}
+                                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white border border-white/25 transition-all active:scale-95 ${
+                                    isDataAnalyst
+                                        ? 'bg-gradient-to-b from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_-6px_rgba(0,0,0,0.35)]'
+                                        : 'bg-gradient-to-b from-red-500 to-red-700 hover:from-red-500 hover:to-red-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_-6px_rgba(0,0,0,0.35)]'
+                                }`}
+                            >
+                                <span>{currentPersona.actionText}</span>
+                                <ArrowUpRight className="w-4 h-4" />
+                            </button>
+
+                            <a
+                                href={currentCv.pdfUrl}
+                                download={currentCv.downloadName}
+                                className={`inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all active:scale-95 ${
+                                    darkMode
+                                        ? 'bg-zinc-900/80 border-white/15 text-slate-200 hover:border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                                        : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_12px_rgba(15,23,42,0.05)]'
+                                }`}
+                            >
+                                <Download className="w-4 h-4 text-red-500" />
+                                <span>Unduh CV</span>
+                            </a>
+
+                            {onOpenCv && (
+                                <button
+                                    onClick={() => onOpenCv(currentCv.id)}
+                                    className={`inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all active:scale-95 ${
+                                        darkMode
+                                            ? 'bg-zinc-900/80 border-white/15 text-slate-200 hover:border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                                            : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_12px_rgba(15,23,42,0.05)]'
                                     }`}
                                 >
-                                    {tag}
+                                    <FileText className="w-4 h-4 text-amber-500" />
+                                    <span>Pratinjau CV</span>
+                                </button>
+                            )}
+                        </div>
+
+                        {/* Info Ringkas di Bawah */}
+                        <div className="pt-4 flex flex-wrap items-center gap-3">
+                            <div className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border ${
+                                darkMode
+                                    ? 'bg-zinc-900/70 border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                                    : 'bg-white/95 border-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_12px_rgba(15,23,42,0.04)]'
+                            }`}>
+                                <GraduationCap className="w-4 h-4 text-red-500 shrink-0" />
+                                <span className={`text-xs font-semibold ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>
+                                    S1 Teknik Informatika UNIKOM &bull; IPK 3.36
                                 </span>
-                            ))}
+                            </div>
+                            <div className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border ${
+                                darkMode
+                                    ? 'bg-zinc-900/70 border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                                    : 'bg-white/95 border-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_12px_rgba(15,23,42,0.04)]'
+                            }`}>
+                                <Briefcase className="w-4 h-4 text-amber-500 shrink-0" />
+                                <span className={`text-xs font-semibold ${darkMode ? 'text-slate-300' : 'text-slate-700'}`}>
+                                    PT. Pindad &amp; Tugas Akhir Fullstack
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Right Column: 4 Pillars of Competencies */}
-                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {currentPersona.pillars.map((pillar, index) => {
-                            const IconComponent = iconMap[pillar.icon] || BarChart3;
-                            return (
-                                <div
-                                    key={index}
-                                    className={`p-6 rounded-3xl border transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between ${
-                                        darkMode
-                                            ? 'bg-zinc-900/50 border-zinc-800 hover:border-red-500/40 hover:bg-zinc-900/80 shadow-lg shadow-black/20'
-                                            : 'bg-white/85 backdrop-blur-md border-slate-200/90 hover:border-red-300 hover:shadow-[0_12px_32px_rgba(220,38,38,0.12)] shadow-[0_4px_20px_rgba(0,0,0,0.03)]'
-                                    }`}
-                                >
-                                    <div>
-                                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 shadow-md ${
-                                            isDataAnalyst
-                                                ? 'bg-gradient-to-tr from-amber-500 to-yellow-500 text-white shadow-amber-500/20'
-                                                : 'bg-gradient-to-tr from-red-600 to-rose-500 text-white shadow-red-500/20'
-                                        }`}>
-                                            <IconComponent className="w-6 h-6" />
+                    {/* ── KANAN: Foto Profil Editorial + Kartu Aksen Glossy ── */}
+                    <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+                        <div className="relative w-full max-w-md">
+                            {/* Bingkai Foto Utama */}
+                            <div
+                                className={`relative aspect-[4/5] w-full rounded-3xl overflow-hidden border p-2.5 backdrop-blur-md transition-all duration-300 ${
+                                    darkMode
+                                        ? 'bg-zinc-900/80 border-white/20 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.28)]'
+                                        : 'bg-white/95 border-white shadow-[0_24px_48px_-12px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,1)]'
+                                }`}
+                            >
+                                <div className="relative w-full h-full rounded-2xl overflow-hidden bg-slate-950">
+                                    <img
+                                        src={personalInfo.avatar}
+                                        alt={personalInfo.name}
+                                        className="w-full h-full object-cover object-top"
+                                    />
+                                    {/* Glossy diagonal sheen */}
+                                    <div
+                                        className="absolute inset-0 pointer-events-none"
+                                        style={{
+                                            background: 'linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 38%, transparent 60%)',
+                                        }}
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+
+                                    <div className="absolute bottom-4 left-4 right-4">
+                                        <div className="text-white font-extrabold text-lg leading-tight">
+                                            {personalInfo.name}
                                         </div>
-                                        <h4 className={`text-base font-bold mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-                                            {pillar.title}
-                                        </h4>
-                                        <p className={`text-xs sm:text-sm leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                                            {pillar.desc}
-                                        </p>
-                                    </div>
-                                    <div className="mt-4 pt-3 border-t border-zinc-800/30 flex items-center gap-1.5 text-xs font-semibold">
-                                        <span className={isDataAnalyst ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'}>
-                                            Kompetensi Teruji
-                                        </span>
-                                        <CheckCircle2 className={`w-3.5 h-3.5 ${isDataAnalyst ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'}`} />
+                                        <div className="text-xs text-slate-300 font-medium mt-0.5">
+                                            Bandung, Indonesia &bull; S.Kom
+                                        </div>
                                     </div>
                                 </div>
-                            );
-                        })}
+                            </div>
+
+                            {/* Kartu Aksen Glossy Kanan Atas */}
+                            <div
+                                className="hidden sm:flex flex-col justify-center absolute -top-4 -right-4 sm:-right-6 px-5 py-3.5 rounded-2xl border border-white/35 text-slate-950 shadow-[0_16px_32px_-8px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.65)]"
+                                style={{
+                                    background: 'linear-gradient(135deg, #f3dc8f 0%, #d4af37 50%, #b8860b 100%)',
+                                }}
+                            >
+                                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-950/80">
+                                    <Award className="w-3.5 h-3.5" />
+                                    <span>SERTIFIKASI RESMI</span>
+                                </div>
+                                <div className="text-base font-bold italic leading-tight mt-0.5 text-slate-950" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                                    BNSP Kompeten
+                                </div>
+                            </div>
+
+                            {/* Badge Aksen Kanan Bawah */}
+                            <div
+                                className={`hidden sm:flex items-center gap-2.5 absolute -bottom-4 right-6 px-4 py-2.5 rounded-2xl border backdrop-blur-md ${
+                                    darkMode
+                                        ? 'bg-zinc-900/90 border-white/20 text-white shadow-[0_14px_28px_-6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)]'
+                                        : 'bg-white/95 border-slate-200 text-slate-900 shadow-[0_14px_28px_-6px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,1)]'
+                                }`}
+                            >
+                                <span className="text-xs font-black tracking-wider bg-gradient-to-r from-red-600 to-amber-500 bg-clip-text text-transparent">
+                                    DATA &amp; FULLSTACK
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
