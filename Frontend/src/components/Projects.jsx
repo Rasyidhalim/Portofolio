@@ -7,7 +7,8 @@ import '../styles/projects.css';
 export default function Projects({ darkMode, activeTab: controlledTab, setActiveTab: setControlledTab }) {
     const [internalTab, setInternalTab] = useState('all');
     const [selectedProject, setSelectedProject] = useState(null);
-    const [activeIndex, setActiveIndex] = useState(0);
+    const [hoveredIndex, setHoveredIndex] = useState(null);
+    const [focusedIndex, setFocusedIndex] = useState(null);
 
     const activeTab = controlledTab ?? internalTab;
     const setActiveTab = setControlledTab ?? setInternalTab;
@@ -19,7 +20,6 @@ export default function Projects({ darkMode, activeTab: controlledTab, setActive
             : projects.filter((p) => p.category === activeTab);
 
         if (activeTab === 'all') {
-            // Ambil maksimal 7 kartu representatif dari seluruh proyek (urut seimbang agar kartu tengah menonjol)
             const p1 = projects[0];
             const p2 = projects[1];
             const p3 = projects[2];
@@ -35,7 +35,6 @@ export default function Projects({ darkMode, activeTab: controlledTab, setActive
             return curated.map((item, i) => ({ ...item, cardId: `all-${i}` }));
         }
 
-        // Jika difilter per kategori, ambil semua foto galeri proyek pada kategori tersebut (maks 7)
         const cards = [];
         filteredProjects.forEach((project) => {
             const imgs = project.gallery?.length ? project.gallery : [{ url: project.image, caption: project.title }];
@@ -53,29 +52,32 @@ export default function Projects({ darkMode, activeTab: controlledTab, setActive
         return cards;
     }, [activeTab]);
 
-    // Set kartu tengah sebagai fokus awal setiap kali kategori berubah
-    useEffect(() => {
-        setActiveIndex(Math.floor(deckCards.length / 2));
-    }, [deckCards.length, activeTab]);
-
     const total = deckCards.length;
-    const activeCard = deckCards[activeIndex] || deckCards[0];
+    const centerIdx = Math.floor(total / 2);
+
+    // Reset hover/focus ketika tab kategori berubah
+    useEffect(() => {
+        setHoveredIndex(null);
+        setFocusedIndex(null);
+    }, [activeTab]);
+
+    // Indeks yang sedang disorot (prioritas hover kursor, lalu fokus tombol/tap)
+    const spotlightIndex = hoveredIndex ?? focusedIndex;
+    const displayIndex = spotlightIndex ?? centerIdx;
+    const activeCard = deckCards[displayIndex] || deckCards[0];
 
     const handlePrev = () => {
-        setActiveIndex((prev) => (prev - 1 + total) % total);
+        setFocusedIndex((prev) => {
+            const current = prev ?? centerIdx;
+            return (current - 1 + total) % total;
+        });
     };
 
     const handleNext = () => {
-        setActiveIndex((prev) => (prev + 1) % total);
-    };
-
-    // Hitung jarak sirkular terpendek (-3 .. +3) dari activeIndex
-    const getCircularOffset = (index) => {
-        let diff = index - activeIndex;
-        const half = Math.floor(total / 2);
-        if (diff > half) diff -= total;
-        if (diff < -half) diff += total;
-        return diff;
+        setFocusedIndex((prev) => {
+            const current = prev ?? centerIdx;
+            return (current + 1) % total;
+        });
     };
 
     return (
@@ -99,7 +101,7 @@ export default function Projects({ darkMode, activeTab: controlledTab, setActive
                     <p className={`mt-4 text-sm sm:text-base leading-relaxed ${
                         darkMode ? 'text-slate-400' : 'text-slate-600'
                     }`}>
-                        Pilih kartu untuk memfokuskan karya, lalu klik kartu tengah untuk melihat rincian lengkap proyek.
+                        Arahkan kursor ke setiap kartu untuk melihat pratinjau, lalu klik kartu untuk membuka detail lengkap proyek.
                     </p>
                 </div>
 
@@ -122,35 +124,66 @@ export default function Projects({ darkMode, activeTab: controlledTab, setActive
                     ))}
                 </div>
 
-                {/* ── Fanned Arc Card Deck (seperti referensi) ── */}
-                <div className="project-fan-stage relative mx-auto flex items-center justify-center select-none">
+                {/* ── Fanned Arc Card Deck dengan Efek Hover Spread (seperti referensi) ── */}
+                <div
+                    className="project-fan-stage relative mx-auto flex items-center justify-center select-none"
+                    onMouseLeave={() => setHoveredIndex(null)}
+                >
                     {deckCards.map((card, idx) => {
-                        const d = getCircularOffset(idx);
-                        const absD = Math.abs(d);
-                        const isCenter = d === 0;
-                        const isVisible = absD <= 3;
+                        const baseD = idx - centerIdx;
+                        const absD = Math.abs(baseD);
+                        const isSpotlight = spotlightIndex === idx;
+                        const isDefaultCenter = spotlightIndex === null && idx === centerIdx;
+                        const isHighlighted = isSpotlight || isDefaultCenter;
+
+                        // Hitung pergeseran spread ketika ada kartu yang di-hover/disorot
+                        let shiftX = 0; // satuan multiplier dari --fan-spread
+                        let liftY = 0;  // px (negatif = naik ke atas)
+                        let extraScale = 0;
+                        let zIndex = 30 - absD * 4;
+
+                        if (spotlightIndex !== null) {
+                            if (idx === spotlightIndex) {
+                                // Kartu yang di-hover naik ke atas, sedikit membesar, dan tampil paling depan
+                                shiftX = baseD === 0 ? 0 : (baseD > 0 ? 0.35 : -0.35);
+                                liftY = -30;
+                                extraScale = 0.065;
+                                zIndex = 60;
+                            } else if (idx < spotlightIndex) {
+                                // Kartu di sebelah kiri bergeser ke kiri membuka celah rapi
+                                const dist = spotlightIndex - idx;
+                                shiftX = dist === 1 ? -0.78 : -0.62;
+                                liftY = 4;
+                                zIndex = 30 - dist * 3;
+                            } else {
+                                // Kartu di sebelah kanan bergeser ke kanan agar kartu hover tidak tertutup
+                                const dist = idx - spotlightIndex;
+                                shiftX = dist === 1 ? 0.85 : 0.68;
+                                liftY = 4;
+                                zIndex = 30 - dist * 3;
+                            }
+                        }
 
                         return (
                             <button
                                 key={card.cardId}
                                 type="button"
-                                onClick={() => {
-                                    if (isCenter) {
-                                        setSelectedProject(card.project);
-                                    } else {
-                                        setActiveIndex(idx);
-                                    }
+                                onMouseEnter={() => {
+                                    setHoveredIndex(idx);
+                                    setFocusedIndex(null);
                                 }}
+                                onClick={() => setSelectedProject(card.project)}
                                 aria-label={card.project.title}
                                 style={{
-                                    '--fan-d': d,
+                                    '--fan-d': baseD,
                                     '--fan-abs': absD,
-                                    zIndex: 30 - absD * 5,
-                                    opacity: isVisible ? 1 - absD * 0.06 : 0,
-                                    pointerEvents: isVisible ? 'auto' : 'none',
+                                    '--fan-shift': shiftX,
+                                    '--fan-lift': `${liftY}px`,
+                                    '--fan-extra-scale': extraScale,
+                                    zIndex,
                                 }}
                                 className={`project-fan-card group text-left ${
-                                    isCenter ? 'is-center' : ''
+                                    isHighlighted ? 'is-spotlight' : ''
                                 } ${
                                     darkMode
                                         ? 'border-white/20 bg-zinc-900'
@@ -174,34 +207,32 @@ export default function Projects({ darkMode, activeTab: controlledTab, setActive
 
                                 {/* Bottom gradient overlay */}
                                 <div className={`absolute inset-0 bg-gradient-to-t transition-opacity duration-300 ${
-                                    isCenter
+                                    isHighlighted
                                         ? 'from-slate-950/90 via-slate-950/25 to-transparent opacity-100'
-                                        : 'from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-95'
+                                        : 'from-slate-950/70 via-transparent to-transparent opacity-75'
                                 }`} />
 
-                                {/* Badge kategori kecil di atas kartu tengah */}
-                                {isCenter && (
-                                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-md text-white border border-white/20">
-                                            <Sparkles className="w-3 h-3 text-amber-400" />
-                                            {card.project.categoryLabel}
-                                        </span>
-                                    </div>
-                                )}
+                                {/* Badge kategori di atas kartu yang disorot */}
+                                <div className={`absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 transition-all duration-300 ${
+                                    isHighlighted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
+                                }`}>
+                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-md text-white border border-white/20">
+                                        <Sparkles className="w-3 h-3 text-amber-400" />
+                                        {card.project.categoryLabel}
+                                    </span>
+                                </div>
 
-                                {/* Caption & CTA di bawah kartu tengah */}
+                                {/* Caption & CTA di bawah kartu yang disorot */}
                                 <div className={`absolute bottom-0 left-0 right-0 p-4 transition-all duration-300 ${
-                                    isCenter ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0'
+                                    isHighlighted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
                                 }`}>
                                     <p className="text-white font-extrabold text-sm sm:text-base leading-snug line-clamp-2">
                                         {card.project.folderTitle || card.project.title}
                                     </p>
-                                    {isCenter && (
-                                        <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-amber-300">
-                                            <span>Klik untuk Detail Proyek</span>
-                                            <ArrowUpRight className="w-3.5 h-3.5" />
-                                        </span>
-                                    )}
+                                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-amber-300">
+                                        <span>Klik untuk Detail Proyek</span>
+                                        <ArrowUpRight className="w-3.5 h-3.5" />
+                                    </span>
                                 </div>
                             </button>
                         );

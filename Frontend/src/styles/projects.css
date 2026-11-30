@@ -1,33 +1,36 @@
 /* ============================================================== */
-/* PROJECTS SHOWCASE — FANNED ARC DECK (EDITORIAL GLOSSY)         */
+/* PROJECTS SHOWCASE — FANNED ARC DECK WITH HOVER SPREAD          */
 /* ============================================================== */
 
 .project-fan-stage {
-    --fan-step-x: 52px;
-    height: 360px;
+    --fan-step-x: 48px;
+    --fan-spread: 46px;
+    height: 390px;
     width: 100%;
-    padding-top: 10px;
+    padding-top: 34px;
     padding-bottom: 36px;
 }
 
 @media (min-width: 640px) {
     .project-fan-stage {
-        --fan-step-x: 84px;
-        height: 440px;
+        --fan-step-x: 80px;
+        --fan-spread: 64px;
+        height: 470px;
     }
 }
 
 @media (min-width: 1024px) {
     .project-fan-stage {
-        --fan-step-x: 112px;
-        height: 480px;
+        --fan-step-x: 108px;
+        --fan-spread: 86px;
+        height: 520px;
     }
 }
 
 .project-fan-card {
     position: absolute;
-    width: 170px;
-    height: 270px;
+    width: 168px;
+    height: 268px;
     border-radius: 1.5rem;
     overflow: hidden;
     border-width: 1.5px;
@@ -35,38 +38,38 @@
     cursor: pointer;
     transform-origin: center bottom;
     transform:
-        translateX(calc(var(--fan-d) * var(--fan-step-x)))
-        translateY(calc(var(--fan-abs) * var(--fan-abs) * 8px))
-        rotate(calc(var(--fan-d) * 6deg))
-        scale(calc(1 - var(--fan-abs) * 0.055));
+        translateX(calc(var(--fan-d) * var(--fan-step-x) + var(--fan-shift, 0) * var(--fan-spread)))
+        translateY(calc(var(--fan-abs) * var(--fan-abs) * 7px + var(--fan-lift, 0px)))
+        rotate(calc(var(--fan-d) * 5.5deg))
+        scale(calc(1 - var(--fan-abs) * 0.045 + var(--fan-extra-scale, 0)));
     box-shadow:
         0 20px 40px -12px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.4s ease,
-        box-shadow 0.35s ease;
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
     will-change: transform;
 }
 
 @media (min-width: 640px) {
     .project-fan-card {
-        width: 220px;
-        height: 340px;
+        width: 215px;
+        height: 335px;
     }
 }
 
 @media (min-width: 1024px) {
     .project-fan-card {
-        width: 250px;
-        height: 385px;
+        width: 248px;
+        height: 382px;
     }
 }
 
-.project-fan-card.is-center {
+.project-fan-card.is-spotlight {
     box-shadow:
-        0 28px 56px -12px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        0 30px 60px -12px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
 :root:not(.dark) .project-fan-card {
@@ -75,16 +78,8 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-:root:not(.dark) .project-fan-card.is-center {
+:root:not(.dark) .project-fan-card.is-spotlight {
     box-shadow:
-        0 28px 56px -12px rgba(15, 23, 42, 0.25),
+        0 30px 60px -12px rgba(15, 23, 42, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
-.project-fan-card:not(.is-center):hover {
-    transform:
-        translateX(calc(var(--fan-d) * var(--fan-step-x)))
-        translateY(calc(var(--fan-abs) * var(--fan-abs) * 8px - 14px))
-        rotate(calc(var(--fan-d) * 6deg))
-        scale(calc(1 - var(--fan-abs) * 0.04));
 }
