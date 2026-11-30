@@ -243,26 +243,27 @@ export default function Hero({ darkMode, onOpenCv }) {
 
                     {/* Teks Judul & Profil */}
                     <div className="max-w-3xl mx-auto">
-                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4">
-                            <span className={darkMode ? 'text-white' : 'bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 bg-clip-text text-transparent'}>
-                                {personalInfo.name}
+                        <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.95] mb-5 ${
+                            darkMode ? 'text-white' : 'text-slate-900'
+                        }`}>
+                            RASYID HALIM{' '}
+                            <span className="font-serif font-normal normal-case tracking-normal bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 bg-clip-text text-transparent">
+                                Firdaus
                             </span>
                         </h1>
 
                         {/* Dynamic Typewriter Role */}
-                        <div className={`inline-flex items-center gap-1.5 px-4 sm:px-6 py-2 rounded-2xl border font-mono font-bold text-base sm:text-2xl mb-6 backdrop-blur-md transition-all ${
+                        <div className={`inline-flex items-center gap-1.5 px-4 sm:px-6 py-2 rounded-2xl border font-serif italic font-semibold text-lg sm:text-2xl mb-6 backdrop-blur-md transition-all ${
                             darkMode
                                 ? 'bg-zinc-900/80 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_8px_20px_rgba(0,0,0,0.35)]'
                                 : 'bg-white/95 border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_24px_rgba(15,23,42,0.06)]'
                         }`}>
-                            <span className={darkMode ? 'text-red-400 select-none' : 'text-red-600 select-none'}>&lt;</span>
-                            <span className={darkMode ? 'text-slate-100' : 'text-red-700 font-extrabold'}>
+                            <span className={darkMode ? 'text-slate-100' : 'text-slate-800'}>
                                 {displayText || '\u00A0'}
                             </span>
-                            <span className={`inline-block w-2 sm:w-2.5 h-4 sm:h-5 ml-0.5 rounded-sm ${
+                            <span className={`inline-block w-1.5 sm:w-2 h-4 sm:h-5 ml-0.5 rounded-sm ${
                                 darkMode ? 'bg-red-400' : 'bg-red-600'
                             }`} />
-                            <span className={darkMode ? 'text-red-400 select-none' : 'text-red-600 select-none'}>/&gt;</span>
                         </div>
 
                         <p className={`text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>

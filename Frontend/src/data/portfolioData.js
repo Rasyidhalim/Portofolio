@@ -26,37 +26,35 @@ export const cvDocuments = {
         roleTitle: "Analis Data (Data Analyst)",
         pdfUrl: "/cv/CV_Rasyid_Halim_Firdaus_Data_Analyst.pdf",
         downloadName: "CV_Rasyid_Halim_Firdaus_Data_Analyst.pdf",
-        summary: "Lulusan S1 Teknik Informatika dari Universitas Komputer Indonesia yang memiliki ketertarikan mendalam di bidang pengolahan dan analisis data. Memegang sertifikasi resmi Analis Data dari Badan Nasional Sertifikasi Profesi (BNSP) dengan status 'Kompeten', yang membuktikan keahlian praktis dalam melakukan pembersihan data, manajemen basis data relasional (SQL, MySQL), serta pembuatan dashboard visualisasi interaktif menggunakan Power BI dan Microsoft Excel. Didukung oleh pengalaman membangun alur pemrosesan data dan mengimplementasikan algoritma analitik menggunakan Python pada proyek tugas akhir. Memiliki kemampuan berpikir analitis yang kuat dan berkomitmen mengembangkan karier sebagai Analis Data guna membantu perusahaan mengubah data mentah menjadi wawasan strategis untuk pengambilan keputusan bisnis.",
+        summary: "Lulusan S1 Teknik Informatika dari Universitas Komputer Indonesia yang bersertifikasi BNSP Analis Data (Kompeten) dengan fokus pada pengolahan, validasi, dan visualisasi data. Berpengalaman membangun alur pemrosesan data menggunakan Python dan MySQL untuk RS Pindad dengan tingkat kecocokan 93%, serta merancang dashboard pemantauan inventaris saat magang di PT. Pindad (Persero). Menguasai pembersihan data, pengelolaan basis data relasional (SQL/MySQL), Microsoft Excel (Power Query), Tableau, dan Power BI untuk menyajikan laporan analitik yang akurat dan mendukung pengambilan keputusan bisnis.",
         experiences: [
             {
-                company: "Universitas Komputer Indonesia Bandung",
-                period: "Jun 2026 – Agu 2026",
+                company: "RS Pindad",
+                period: "Mei 2026 – Agu 2026",
                 role: "Pengembang Sistem & Pengolahan Data | Proyek",
                 points: [
-                    "Membangun alur pemrosesan data secara real-time menggunakan Python, YOLOv8, dan DeepFace untuk ekstraksi data pengenalan wajah.",
-                    "Mengimplementasikan algoritma analitik Cosine Similarity untuk menghitung metrik dan tingkat akurasi pencocokan identitas secara instan.",
-                    "Mengelola himpunan data identitas peserta dan melakukan sinkronisasi basis data berskala dari MySQL ke RAM guna mengoptimalkan waktu respons kueri pencarian data."
+                    "Merancang alur pengolahan data pengenalan wajah secara real-time menggunakan Python (FastAPI), YOLOv8, dan FaceNet yang mengonversi 200 frame video pendaftaran per peserta menjadi vektor numerik 128 dimensi (face embedding JSON).",
+                    "Mengimplementasikan algoritma analitik Cosine Similarity (ambang batas ≥ 0,70) untuk validasi identitas pasien tanpa kartu dengan tingkat akurasi kecocokan mencapai 93% dan waktu pemrosesan < 5 detik per pasien.",
+                    "Merancang skema basis data relasional MySQL (8 tabel terintegrasi) dan menyinkronkan vektor embedding langsung ke RAM untuk mempercepat waktu kueri pencarian data."
                 ]
             },
             {
                 company: "PT. Pindad (Persero) Bandung",
-                period: "Sep 2025 – Des 2025",
+                period: "Sep 2025 – Okt 2025",
                 role: "Fullstack Developer | Magang",
                 points: [
-                    "Berkontribusi dalam tim beranggotakan 3 mahasiswa membangun aplikasi web untuk mendukung manajemen gudang di divisi teknologi informasi.",
-                    "Merancang dan membangun dashboard manajemen gudang untuk memantau inventaris perangkat keras dan operasional departemen.",
-                    "Membangun antarmuka front-end yang responsif dan mengelola logika server back-end dengan sistem basis data untuk menyederhanakan pelacakan barang serta pembaruan log.",
-                    "Berkolaborasi dalam siklus pengembangan perangkat lunak untuk memastikan integrasi data yang akurat dan stabilitas sistem."
+                    "Merancang dan membangun dashboard manajemen gudang berbasis web dalam tim beranggotakan 3 orang untuk memantau inventaris perangkat keras dan operasional Divisi TI secara terpusat.",
+                    "Membangun struktur basis data dan logika back-end untuk menyederhanakan pelacakan pergerakan aset serta menjaga akurasi pencatatan log barang harian."
                 ]
             },
             {
-                company: "PT. Teknologi Inti Makmur Bandung",
-                period: "Jan 2019 – Jun 2019",
-                role: "Dukungan TI (IT Support) | Magang",
+                company: "BNSP",
+                period: "Agu 2026",
+                role: "Analis Data | Proyek",
                 points: [
-                    "Merancang, merakit, dan memprogram perangkat pemantauan perangkat keras kustom untuk melacak infrastruktur operasional perusahaan secara real-time.",
-                    "Melakukan pemantauan sistem rutin, pemeliharaan perangkat keras, dan pemecahan masalah untuk meminimalkan waktu henti teknis serta memastikan keandalan perangkat.",
-                    "Memberikan dukungan TI harian dalam menangani masalah perangkat keras, perangkat lunak, dan jaringan guna menjaga kelancaran operasional internal."
+                    "Melakukan pembersihan dan validasi data pada 100 baris data transaksi (5 kategori produk, 5 wilayah) menggunakan Excel Power Query, menangani nilai kosong pada kolom harga dan kuantitas dengan metode imputasi rata-rata hingga validitas data mencapai 100%.",
+                    "Membuat rekayasa fitur kolom Total_Penjualan dan membangun dashboard interaktif di Tableau Public (tren bulanan, kontribusi produk, dan perbandingan wilayah).",
+                    "Menghasilkan wawasan bisnis bahwa lini Smartphone & Tablet serta wilayah Surabaya & Jakarta merupakan pendorong omzet utama sebagai dasar rekomendasi prioritas alokasi stok dan distribusi."
                 ]
             }
         ],
@@ -86,15 +84,14 @@ export const cvDocuments = {
                 period: "Sep 2025 – Feb 2026",
                 title: "Sertifikat Ujian Perangkat Keras Komputer – ISTIMEWA (90,62)",
                 points: [
-                    "Kompetensi Merakit Komputer, Instalasi Sistem Operasi, Jaringan Komputer, dan Pemecahan Masalah Perangkat Keras."
+                    "Kompetensi Merakit Komputer, Instalasi Komputer, Jaringan Komputer, dan Pemecahan Masalah Perangkat Keras."
                 ]
             }
         ],
         technicalSkills: [
-            { category: "Analisis & Visualisasi Data", value: "Pembersihan Data, Analisis Data, Visualisasi Data, Pembuatan Dashboard" },
-            { category: "Basis Data", value: "SQL, Manajemen Basis Data Relasional (MySQL)" },
-            { category: "Pemrograman", value: "Python, PHP, JavaScript" },
-            { category: "Pengembangan Web", value: "Laravel, HTML, CSS" }
+            { category: "Analisis & Visualisasi Data", value: "Pembersihan Data, Validasi Data, Analisis Data Eksploratif (EDA), Dashboarding (Tableau, Power BI, Microsoft Excel & Power Query)" },
+            { category: "Basis Data & Pemrograman", value: "SQL, MySQL, Python, PHP, JavaScript" },
+            { category: "Perangkat & Tools", value: "Git & GitHub, Visual Studio Code, phpMyAdmin, Microsoft Office" }
         ]
     },
     webDev: {
@@ -104,37 +101,27 @@ export const cvDocuments = {
         roleTitle: "Fullstack Web Developer",
         pdfUrl: "/cv/CV_Rasyid_Halim_Firdaus_Web_Dev.pdf",
         downloadName: "CV_Rasyid_Halim_Firdaus_Web_Development.pdf",
-        summary: "Lulusan S1 Teknik Informatika dari Universitas Komputer Indonesia dengan pengalaman praktis dalam perancangan dan pengembangan sistem aplikasi web secara menyeluruh (end-to-end). Memiliki penguasaan teknis yang solid pada berbagai bahasa pemrograman dan kerangka kerja modern, termasuk PHP, Laravel, Vue.js, Python (FastAPI), JavaScript, dan MySQL, serta berpengalaman merancang arsitektur microservices. Terbukti melalui rekam jejak magang di PT. Pindad dan pengembangan sistem pendaftaran rumah sakit terintegrasi API (Pengenalan Wajah & WhatsApp). Berkomitmen penuh mengembangkan karier sebagai Fullstack Developer yang adaptif, inovatif, dan berorientasi pada detail.",
+        summary: "Lulusan S1 Teknik Informatika dari Universitas Komputer Indonesia dengan pengalaman magang sebagai Fullstack Developer di PT. Pindad (Persero) dalam membangun sistem manajemen gudang berbasis web secara kolaboratif. Terbukti mampu merancang dan mengembangkan aplikasi web end-to-end untuk RS Pindad menggunakan PHP (Laravel), Vue.js, JavaScript, dan MySQL, lengkap dengan integrasi microservice Python (FastAPI), WhatsApp API, serta Role-Based Access Control (RBAC). Terbiasa menangani seluruh siklus pengembangan perangkat lunak mulai dari perancangan basis data relasional hingga pengujian sistem (Black Box testing).",
         experiences: [
             {
-                company: "Universitas Komputer Indonesia Bandung",
-                period: "Jun 2026 – Agu 2026",
+                company: "RS Pindad",
+                period: "Mei 2026 – Agu 2026",
                 role: "Fullstack Developer | Proyek",
                 points: [
-                    "Merancang dan mengembangkan aplikasi web pendaftaran pasien secara menyeluruh menggunakan arsitektur microservices dengan Laravel, Vue.js, PHP, dan MySQL.",
-                    "Membangun layanan API back-end terintegrasi menggunakan Python (FastAPI) untuk memproses deteksi dan pengenalan wajah.",
-                    "Melakukan integrasi sistem dengan WhatsApp API untuk mendistribusikan notifikasi antrean secara otomatis kepada pengguna layanan."
+                    "Merancang dan membangun aplikasi web pendaftaran pasien JPPK tanpa kartu secara end-to-end menggunakan Laravel, Vue.js, dan MySQL dengan penerapan Role-Based Access Control (RBAC) untuk 4 peran pengguna (Admin, Petugas Loket, Petugas Poli, dan Dokter).",
+                    "Membangun layanan microservice REST API menggunakan Python (FastAPI) untuk pemrosesan pengenalan wajah (YOLOv8 & FaceNet) secara real-time dengan tingkat kecocokan 93% dan waktu respons < 5 detik per pasien.",
+                    "Mengintegrasikan WhatsApp API (Fonnte) menggunakan mekanisme antrean asinkron (ShouldQueue Laravel) untuk pengiriman notifikasi bukti pendaftaran dan panggilan poli secara otomatis tanpa menghambat performa antarmuka.",
+                    "Merancang basis data relasional terdiri dari 8 tabel terintegrasi serta menyelesaikan 30 skenario pengujian Black Box pada 11 modul fungsional hingga sistem dinyatakan layak implementasi."
                 ]
             },
             {
                 company: "PT. Pindad (Persero) Bandung",
-                period: "Sep 2025 – Des 2025",
+                period: "Sep 2025 – Okt 2025",
                 role: "Fullstack Developer | Magang",
                 points: [
-                    "Berkontribusi dalam tim beranggotakan 3 mahasiswa membangun website untuk mendukung proses manajemen gudang di divisi teknologi informasi.",
-                    "Merancang dan membangun dashboard manajemen gudang untuk memantau inventaris perangkat keras dan operasional departemen.",
-                    "Membangun antarmuka front-end yang responsif dan mengelola logika server back-end dengan sistem basis data untuk menyederhanakan pelacakan barang dan pembaruan log.",
-                    "Berkolaborasi dalam siklus pengembangan perangkat lunak untuk memastikan integrasi data yang akurat dan stabilitas sistem."
-                ]
-            },
-            {
-                company: "PT. Teknologi Inti Makmur Bandung",
-                period: "Jan 2019 – Jun 2019",
-                role: "Dukungan TI (IT Support) | Magang",
-                points: [
-                    "Merancang, merakit, dan memprogram perangkat pemantauan perangkat keras kustom untuk melacak infrastruktur operasional perusahaan secara real-time.",
-                    "Melakukan pemantauan sistem rutin, pemeliharaan perangkat keras, dan pemecahan masalah untuk meminimalkan waktu henti teknis serta memastikan keandalan perangkat.",
-                    "Memberikan dukungan TI harian dalam menangani masalah perangkat keras, perangkat lunak, dan jaringan guna menjaga kelancaran operasional internal."
+                    "Berkolaborasi dalam tim beranggotakan 3 orang untuk membangun sistem manajemen gudang berbasis web bagi Divisi Teknologi Informasi.",
+                    "Merancang antarmuka front-end yang responsif dan dashboard pemantauan inventaris perangkat keras untuk memudahkan pelacakan barang operasional.",
+                    "Mengelola logika back-end dan integrasi basis data untuk memastikan akurasi pencatatan pergerakan aset dan pembaruan log gudang harian."
                 ]
             }
         ],
@@ -153,7 +140,7 @@ export const cvDocuments = {
                 period: "Sep 2025 – Feb 2026",
                 title: "Sertifikat Ujian Perangkat Keras Komputer – ISTIMEWA (90,62)",
                 points: [
-                    "Kompetensi Merakit Komputer, Instalasi Sistem Operasi, Jaringan Komputer, dan Pemecahan Masalah Perangkat Keras."
+                    "Kompetensi Merakit Komputer, Instalasi Komputer, Jaringan Komputer, dan Pemecahan Masalah Perangkat Keras."
                 ]
             },
             {
@@ -161,15 +148,15 @@ export const cvDocuments = {
                 period: "Agu 2026 – Agu 2028",
                 title: "Sertifikasi Kompetensi Analis Data - KOMPETEN",
                 points: [
-                    "Melakukan proses pembersihan data, pengolahan, dan analisis data menggunakan Microsoft Excel serta pembuatan dashboard interaktif di Power BI."
+                    "Melakukan proses pembersihan data, pengolahan, dan analisis data menggunakan Microsoft Excel serta pembuatan visualisasi dan dashboard interaktif di Power BI."
                 ]
             }
         ],
         technicalSkills: [
-            { category: "Pengembangan Web", value: "Laravel, Vue.js, React, HTML, CSS, Tailwind CSS" },
-            { category: "Pemrograman", value: "PHP, JavaScript, Python (FastAPI)" },
-            { category: "Basis Data", value: "MySQL, SQL" },
-            { category: "Analisis Data", value: "Pembersihan Data, Analisis Data, Visualisasi Data" }
+            { category: "Front-End", value: "Vue.js, JavaScript, HTML, CSS" },
+            { category: "Back-End", value: "PHP, Laravel, Python (FastAPI), REST API, Microservices" },
+            { category: "Basis Data", value: "MySQL, SQL, Perancangan Basis Data Relasional" },
+            { category: "Perangkat & Tools", value: "Git & GitHub, Visual Studio Code, Laragon, phpMyAdmin" }
         ]
     }
 };

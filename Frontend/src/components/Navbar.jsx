@@ -85,8 +85,8 @@ export default function Navbar({ darkMode, setDarkMode, onOpenCv }) {
                         </div>
 
                         <div>
-                            <span className={`font-extrabold text-base sm:text-lg tracking-tight block leading-tight ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-                                {personalInfo.name}
+                            <span className={`font-black uppercase text-sm sm:text-base tracking-tight block leading-tight ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+                                RASYID HALIM <span className="font-serif font-normal normal-case">Firdaus</span>
                             </span>
                             <span className="text-[11px] font-medium tracking-wider uppercase text-red-600 dark:text-red-400 flex items-center gap-1">
                                 <Sparkles className="w-2.5 h-2.5 inline" /> Data &amp; Fullstack

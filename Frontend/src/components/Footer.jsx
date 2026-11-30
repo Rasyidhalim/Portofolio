@@ -22,8 +22,8 @@ export default function Footer({ darkMode }) {
                             RF
                         </div>
                         <div>
-                            <div className={`font-bold text-base ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-                                {personalInfo.name}
+                            <div className={`font-black uppercase tracking-tight text-base ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+                                RASYID HALIM <span className="font-serif font-normal normal-case">Firdaus</span>
                             </div>
                             <div className="text-xs text-red-600 dark:text-red-400 font-medium">
                                 {personalInfo.title}

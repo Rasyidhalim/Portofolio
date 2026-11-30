@@ -303,10 +303,15 @@ export default function Certificates({ darkMode }) {
                         <Award className="w-3.5 h-3.5" />
                         <span>KREDENSIAL &amp; SERTIFIKASI PROFESIONAL</span>
                     </div>
-                    <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 ${
-                        darkMode ? 'text-white' : 'bg-gradient-to-r from-slate-900 via-red-950 to-slate-800 bg-clip-text text-transparent'
+                    <h2 className={`text-4xl sm:text-5xl font-black uppercase tracking-tight leading-[0.95] mb-4 ${
+                        darkMode ? 'text-white' : 'text-slate-900'
                     }`}>
-                        Sertifikasi Kompetensi &amp; Pengakuan Resmi
+                        SERTIFIKASI KOMPETENSI
+                        <span className={`block font-serif font-normal normal-case tracking-normal text-3xl sm:text-5xl mt-1 ${
+                            darkMode ? 'text-slate-200' : 'text-slate-800'
+                        }`}>
+                            &amp; Pengakuan Resmi
+                        </span>
                     </h2>
                     <p className={`text-base sm:text-lg ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                         Dokumentasi sertifikasi resmi terverifikasi dari BNSP Republik Indonesia, Google for Education, PT. Pindad, dan UNIKOM Bandung.
